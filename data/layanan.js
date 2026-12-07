@@ -1,0 +1,65 @@
+/* =====================================================================
+   DAFTAR LAYANAN SDM GLN CERDAS  —  file yang paling sering diubah
+   ---------------------------------------------------------------------
+   Tiap layanan = satu blok { ... }, dipisah KOMA.
+   name   : judul kartu
+   text   : keterangan singkat
+   who    : untuk siapa
+   status : "ok" (aktif) | "draft" (disiapkan, tombol tidak muncul)
+   url    : link tujuan (satu tombol "Buka"), ATAU
+   links  : beberapa tombol: [ { label:"...", url:"..." }, ... ]
+   lock   : true  -> tampil keterangan "Dibuka dengan akun @waskita.co.id"
+            (pakai untuk link OneDrive/SharePoint/Forms kantor)
+   url "panel:xxx" membuka panel di halaman (struktur, tanya, kalender).
+   Panduan lengkap: PANDUAN-UPDATE.md
+   ===================================================================== */
+
+/* Link OneDrive akun sdm.gln (folder "3. GLN Cerdas_Website"), dibagikan
+   ke "People in Waskita Karya" — hanya bisa dibuka akun @waskita.co.id. */
+var OD = {
+  onboarding: "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQD6VjLyra0zSanU1P1MKfupAULA4CIeUT_DsWxn2z7YI94?e=TRqoNw",
+  akhlak:     "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQCHl-gpBTCDTZ_sfpbgVMNGAbXgZhl94pyl0lnQW-s2WlQ?e=EnNBwV",
+  kacamata:   "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQCGjGUV_hXATp7KHyCHVbfBATqBs10LnnNA5Do6N7tzCQc?e=1x0uIm",
+  peta:       "https://ptwaskita-my.sharepoint.com/:i:/g/personal/sdm_gln_waskita_co_id/IQBIHhgMOD9fR4-I9RP2KZppASv4Hr73zo4XTUA8mNLlgc8?e=mggyRN",
+  petaProvinsi: "",   /* Peta Pegawai Proyek GLN - per Provinsi.pdf  (link menyusul) */
+  gayaHasil:    ""    /* Hasil Gaya Kerja & Kolaborasi Tim - Kantor Divisi.pdf (link menyusul) */
+};
+
+var STAGES = [
+  { id:"masuk", n:"01", title:"Masuk", desc:"Untuk pegawai baru: fresh graduate/ODP dan personil proyek.",
+    items:[
+      { name:"Materi Onboarding Pegawai Baru", text:"Pengenalan Divisi GLN: struktur, hak dan kewajiban, cuti dan BPJS, fasilitas, aturan kerja, penilaian, dan administrasi WEST.", who:"Pegawai baru", status:"ok", lock:true, url:OD.onboarding },
+      { name:"Struktur Organisasi GLN", text:"Susunan pimpinan dan departemen di Divisi Gedung & Luar Negeri.", who:"Seluruh pegawai", status:"ok", url:"panel:struktur" }
+    ]},
+  { id:"bekerja", n:"02", title:"Bekerja", desc:"Pengajuan dan administrasi sehari-hari.",
+    items:[
+      { name:"Kehadiran, Cuti & Lembur di WEST", text:"Diajukan sendiri oleh pegawai di WEST: Clock In/Out, Cuti, Absence (izin), dan Overtime (lembur). Overtime hanya untuk pegawai OS dengan jabatan staf.", who:"Seluruh pegawai", status:"ok", links:[ { label:"Unduh aplikasi WEST", url:"https://linktr.ee/sdm.gedung" } ] },
+      { name:"PTJ Taksi Online & Moda Lainnya", text:"Pertanggungjawaban biaya taksi online dan moda lainnya untuk keperluan dinas.", who:"Seluruh pegawai", status:"ok", url:"https://tinyurl.com/ptjtaksionline8glnc" },
+      { name:"Reimbursement PTJ Jamuan", text:"Pengajuan penggantian biaya jamuan beserta pertanggungjawabannya. Di luar taksi online: biaya taksi online atau moda lainnya diajukan lewat PTJ Taksi Online & Moda Lainnya.", who:"Seluruh pegawai", status:"ok", url:"https://tinyurl.com/reimbursmentglnc8" },
+      { name:"Penggunaan Kendaraan Operasional Kantor", text:"Diisi setelah diantar oleh Pilot pulang pergi, dijemput, maupun di-drop.", who:"Seluruh pegawai", status:"ok", url:"https://bit.ly/glncerdas" }
+    ]},
+  { id:"berkembang", n:"03", title:"Berkembang", desc:"Kenali gaya kerja Anda dan tingkatkan kompetensi.",
+    items:[
+      { name:"Tugas & Tanggung Jawab Jabatan", text:"Pedoman Tugas & Tanggung Jawab 2024. Ada di kumpulan link Kebijakan & Pedoman GLN Cerdas.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/hcm.buildingdiv" },
+      { name:"WeLearn GLN Cerdas", text:"Panduan, login, dan kendala WeLearn, reset password email, aplikasi WEST, template & virtual background.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/sdm.gedung" },
+      { name:"Gaya Kerja & Kolaborasi Tim", text:"Tes khusus gaya kerja dan kolaborasi tim untuk pegawai kantor divisi. Pegawai mengisi 1 kali, masa 6 bulan.", who:"Kantor divisi", status:"ok", links:[ { label:"Isi Tes", url:"https://tinyurl.com/gakerkotimglnc" }, { label:"Lihat Hasil Divisi & Departemen", url:OD.gayaHasil, lock:true } ] },
+      { name:"Tes MBTI", text:"Tes pilihan ganda dua opsi. Hasil dikirim otomatis ke email Anda. Hanya bisa diisi satu kali. Ada undangan di email @waskita.co.id.", who:"Jabatan proyek", status:"ok", url:"https://tinyurl.com/mbtiglncerdas" },
+      { name:"Kesiapan Pegawai dalam Menjabat", text:"Pengisian bagi pegawai yang akan diusulkan menjabat, beserta rekap jumlah yang sudah mengisi, lulus, dan belum lulus. Ada email ke alamat email pegawai @waskita.co.id.", who:"Pegawai yang akan diusulkan menjabat", status:"draft", url:"" }
+    ]},
+  { id:"info", n:"04", title:"Pusat Informasi", desc:"Kumpulan link dan informasi dari tim SDM GLN. Pilih menurut topik yang Anda cari.",
+    items:[
+      { name:"Tanya SDM", text:"Pertanyaan yang sering muncul dan tempat menemukan jawabannya: PKB, AKHLAK, klaim, password SAP dan email, WeLearn, WEST.", who:"Seluruh pegawai", status:"ok", url:"panel:tanya" },
+      { name:"Kalender SDM", text:"Tenggat yang perlu diingat: klaim kacamata 10 Desember, Penilaian AKHLAK 15 Desember 2026.", who:"Seluruh pegawai", status:"ok", url:"panel:kalender" },
+      { name:"Kebijakan & Pedoman GLN Cerdas", text:"PKB 2025–2027, Pedoman Tugas & Tanggung Jawab, Kebijakan Waskita, PW terbaru.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/hcm.buildingdiv" },
+      { name:"AKHLAK & KPI Individu", text:"Panduan pengisian Self Report AKHLAK dan KPI Individu & PKP, serta penjelasan manfaat penilaian AKHLAK bagi pegawai.", who:"Seluruh pegawai", status:"ok", links:[
+          { label:"Panduan AKHLAK & KPI", url:"https://linktr.ee/hcm.buildingdiv" },
+          { label:"Apa Manfaatnya buat SAYA", url:OD.akhlak, lock:true } ] },
+      { name:"SAP GLN Cerdas", text:"Materi modul, ketentuan, EUT, instalasi, dan reset password SAP.", who:"Pengguna SAP", status:"ok", url:"https://linktr.ee/gedungcerdas" },
+      { name:"Lapangan GLN Cerdas", text:"PW, Pedoman Tugas & Tanggung Jawab, dan materi untuk personil lapangan.", who:"Personil proyek", status:"ok", url:"https://linktr.ee/sdmdgcerdas" },
+      { name:"Legal GLN Cerdas", text:"PW Kontrak & Klaim, regulasi jasa konstruksi, materi kontrak dan klaim.", who:"Personil proyek & kantor divisi", status:"ok", url:"https://linktr.ee/glncerdas" },
+      { name:"Alur dan Ketentuan Reimbursement Kacamata & Alat Bantu Dengar", text:"Langkah pengajuan, berkas yang harus dikirim, plafon per grade, dan batas waktu klaim kacamata.", who:"Seluruh pegawai", status:"ok", lock:true, url:OD.kacamata },
+      { name:"Peta Pegawai Proyek GLN", text:"Peta sebaran pegawai proyek GLN per provinsi, jumlah pegawai Kantor Divisi, dan daftar nama proyek. Tanpa nama pegawai.", who:"Seluruh pegawai", status:"ok", links:[
+          { label:"Lihat Peta", url:OD.peta, lock:true },
+          { label:"Peta & Daftar Proyek per Provinsi", url:OD.petaProvinsi, lock:true } ] }
+    ]}
+];

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDM GLN Cerdas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: satu empat kotak menu (01 Masuk → 04 Pusat Informasi) di kiri atas,
+   tiap tahap membuka deretan kartu layanan; status tiap layanan terlihat sekilas. */
+:root{
+  --ink:#14233b;          /* teks utama, biru baja gelap */
+  --ink-soft:#52607a;     /* teks sekunder */
+  --paper:#f3f5f8;        /* latar halaman */
+  --surface:#ffffff;      /* kartu */
+  --line:#d5dbe5;         /* garis */
+  --band:#12274a;         /* pita kepala */
+  --band-ink:#eef2f8;
+  --accent:#f0a81c;       /* kuning helm proyek */
+  --accent-ink:#3a2700;
+  --ok:#1f7a4d; --ok-bg:#e1f3ea;
+  --wait:#8a5a00; --wait-bg:#fbeecf;
+  --draft:#4a5a78; --draft-bg:#e6eaf2;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#e8edf6; --ink-soft:#a3afc6; --paper:#0d1626; --surface:#162238; --line:#2b3a57;
+    --band:#0a1220; --band-ink:#eef2f8; --accent:#f5b63a; --accent-ink:#2b1c00;
+    --ok:#7fd6a8; --ok-bg:#12382a; --wait:#f2c66a; --wait-bg:#3d2e0c; --draft:#b3c0da; --draft-bg:#243352;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e8edf6; --ink-soft:#a3afc6; --paper:#0d1626; --surface:#162238; --line:#2b3a57;
+  --band:#0a1220; --band-ink:#eef2f8; --accent:#f5b63a; --accent-ink:#2b1c00;
+  --ok:#7fd6a8; --ok-bg:#12382a; --wait:#f2c66a; --wait-bg:#3d2e0c; --draft:#b3c0da; --draft-bg:#243352;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* Pita kepala */
+.band{background:var(--band);color:var(--band-ink);border-bottom:6px solid var(--accent)}
+.band .wrap{padding-top:28px;padding-bottom:30px;display:flex;flex-direction:column;gap:22px}
+.org{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1;margin:0;letter-spacing:-.01em}
+h1 span{color:var(--accent)}
+.tagline{font-size:clamp(17px,2.4vw,21px);max-width:38ch;margin:0;text-wrap:balance}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none;margin:6px 0 0;padding:0}
+.rail li{display:flex;min-width:0}
+.rail a{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-decoration:none;padding:12px 14px;border:1px solid rgba(255,255,255,.22);border-top:3px solid var(--accent);border-radius:4px}
+.rail a:hover{background:rgba(255,255,255,.08)}
+.rail .n{font-family:var(--f-display);font-weight:700;font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums}
+.rail .t{font-family:var(--f-display);font-weight:700;font-size:19px;line-height:1.15;overflow-wrap:anywhere}
+.rail .d{font-size:13px;opacity:.8}
+@media (max-width:760px){.rail{grid-template-columns:repeat(2,1fr)}}
+
+/* Cari */
+.tools{padding:22px 0 4px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.search{flex:1 1 260px;max-width:420px;display:flex;flex-direction:column;gap:4px}
+.search label{font-size:13px;color:var(--ink-soft)}
+.search input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 12px;width:100%}
+.kunci-l{flex-basis:100%;text-align:right}
+@media (max-width:760px){.kunci-l{text-align:left}}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--ink-soft);align-items:center}
+
+/* Tahap */
+.stage{padding:26px 0 8px}
+.stage-head{display:flex;gap:14px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px;flex-wrap:wrap}
+.stage-head .n{font-family:var(--f-display);font-weight:800;font-size:15px;background:var(--accent);color:var(--accent-ink);padding:2px 8px;border-radius:3px;font-variant-numeric:tabular-nums}
+h2{font-family:var(--f-display);font-weight:800;font-size:26px;margin:0;line-height:1.15}
+.stage-head p{margin:0;color:var(--ink-soft);font-size:15px;flex:1 1 260px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.is-ok{border-left-color:var(--ok)}
+.card.is-wait,.card.is-mail{border-left-color:var(--accent)}
+.card h3{font-family:var(--f-display);font-weight:700;font-size:18px;margin:0;line-height:1.25;overflow-wrap:anywhere}
+.card p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+.card .who{font-size:13px;color:var(--ink)}
+.card .kunci{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-soft);margin:6px 0 0}
+.card .foot{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.chip{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.chip.ok{color:var(--ok);background:var(--ok-bg)}
+.chip.wait{color:var(--wait);background:var(--wait-bg)}
+.chip.mail{color:var(--wait);background:var(--wait-bg)}
+.chip.draft{color:var(--draft);background:var(--draft-bg)}
+.btn{font-weight:600;font-size:14px;text-decoration:none;background:var(--band);color:var(--band-ink);padding:7px 12px;border-radius:4px;border:1px solid var(--band)}
+.btn:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+:root[data-theme="dark"] .btn{border-color:var(--line)}
+.empty{display:none;padding:18px;border:1px dashed var(--line);border-radius:4px;color:var(--ink-soft)}
+
+/* Penampil gambar */
+button.btn{font-family:inherit;cursor:pointer}
+.card .links{display:flex;flex-wrap:wrap;gap:8px}
+.card .links .btn{text-align:left}
+dialog#viewer{border:0;padding:0;border-radius:6px;background:var(--surface);color:var(--ink);width:min(1100px,96vw);max-height:94vh;overflow:hidden}
+dialog#viewer[open]{display:flex;flex-direction:column}
+dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
+.viewer-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.viewer-bar strong{font-family:var(--f-display);font-size:16px;line-height:1.25}
+.viewer-note{margin:0;padding:10px 14px 0;font-size:14.5px}
+.viewer-note[hidden],.viewer-hint[hidden]{display:none}
+.tanya{padding-top:12px;display:flex;flex-direction:column;gap:12px}
+.faq{margin:0;display:flex;flex-direction:column;gap:8px}
+.faq div{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:10px 12px;background:var(--paper)}
+.faq dt{font-family:var(--f-display);font-weight:700;font-size:15.5px;line-height:1.3}
+.faq dd{margin:4px 0 0;font-size:14.5px}
+.faq a,.tanya a{font-weight:600}
+.tanya-kontak{margin:0;padding:12px 14px;background:var(--band);color:var(--band-ink);border-radius:4px;font-size:14.5px;overflow-wrap:anywhere}
+.tanya-kontak b{color:var(--accent)}
+.scrollx{overflow-x:auto}
+.kal{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
+.kal th,.kal td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.kal th{font-size:13px;color:var(--ink-soft);font-weight:600}
+.kal td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.kal td:first-child b{font-family:var(--f-display);font-size:16px;display:block}
+.kal td:first-child span{font-size:12.5px;color:var(--ink-soft)}
+@media (max-width:560px){
+  .kal{min-width:0}
+  .kal thead{display:none}
+  .kal tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  .kal td{display:block;border:0;padding:2px 4px;white-space:normal}
+  .kal td:nth-child(2){font-weight:600}
+}
+.gk{padding-top:12px;display:flex;flex-direction:column;gap:12px}
+.gk-rule{margin:0;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;background:var(--paper);font-size:14px}
+.gk-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-soft)}
+.gk-legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.gk-legend i.a,.gk-bar .a{background:var(--band)}
+.gk-legend i.b,.gk-bar .b{background:var(--accent)}
+.gk-legend i.t,.gk-bar .t{background:repeating-linear-gradient(135deg,var(--ink-soft) 0 2px,var(--line) 2px 5px)}
+:root[data-theme="dark"] .gk-legend i.a,:root[data-theme="dark"] .gk-bar .a{background:#6f9bd6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gk-legend i.a,:root:not([data-theme="light"]) .gk-bar .a{background:#6f9bd6}}
+.gk-div{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 20px}
+.gk-row{display:flex;flex-direction:column;gap:3px;min-width:0}
+.gk-lbl{font-size:13.5px;font-weight:600}
+.gk-bar{display:flex;height:16px;border-radius:3px;overflow:hidden;background:var(--line)}
+.gk-bar span{display:block;height:100%}
+.gk-cap{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.gk-read{margin:0;padding-left:18px;font-size:14px;color:var(--ink-soft)}
+.gk-read b{color:var(--ink)}
+.gk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.gk-dept{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px;padding:10px 12px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
+.gk-dept h3{font-family:var(--f-display);font-weight:700;font-size:16px;margin:0;line-height:1.25}
+.gk-lead{margin:0;font-size:14.5px;font-weight:600}
+.gk-x{margin:0;font-size:13px;color:var(--ink-soft)}
+.peta{padding-top:12px;display:flex;flex-direction:column;gap:12px}
+.peta-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.peta-kpi div{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px;padding:10px 12px;background:var(--paper);display:flex;flex-direction:column}
+.peta-kpi b{font-family:var(--f-display);font-weight:800;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.peta-kpi span{font-size:13.5px;color:var(--ink-soft)}
+.peta-h{font-family:var(--f-display);font-weight:700;font-size:18px;margin:4px 0 0}
+.pv-grid{columns:3 240px;column-gap:14px}
+.pv{break-inside:avoid;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:0 0 10px;background:var(--paper)}
+.pv h3{font-family:var(--f-display);font-weight:700;font-size:15.5px;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pv h3 span{font-family:var(--f-body);font-weight:600;font-size:12.5px;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pv ul{margin:0;padding-left:18px;font-size:14px}
+.pv li{margin:2px 0}
+.pv li.tp{color:var(--ink-soft);font-style:italic}
+.org-chart{padding-top:14px;display:flex;flex-direction:column;align-items:stretch}
+.org-top{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;position:relative;padding-bottom:18px}
+.org-top::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:18px;background:var(--ink-soft)}
+.org-box{font-family:var(--f-display);font-weight:700;font-size:15px;text-align:center;padding:10px 16px;border:1px solid var(--ink);border-radius:4px;background:var(--surface);min-width:min(210px,100%)}
+.org-box.lead{background:var(--band);color:var(--band-ink);border-color:var(--band);border-bottom:4px solid var(--accent)}
+.org-depts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;border-top:2px solid var(--ink-soft);padding-top:14px;align-items:start}
+.org-dept{display:flex;flex-direction:column;gap:6px;min-width:0}
+.org-dept h3{font-family:var(--f-display);font-weight:700;font-size:14px;line-height:1.25;margin:0;text-align:center;padding:10px 6px;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px;background:var(--paper);overflow-wrap:anywhere}
+.org-dept h3 small{display:block;font-family:var(--f-body);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.org-dept ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.org-dept li{text-align:center;font-size:13.5px;font-weight:600;padding:7px 6px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+@media (max-width:900px){.org-depts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.org-depts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.viewer-hint{margin:0;padding:6px 14px;font-size:13px;color:var(--ink-soft)}
+.viewer-body{overflow:auto;padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+.viewer-body img{display:block;flex:0 0 auto;width:100%;height:auto;cursor:zoom-in;border:1px solid var(--line)}
+.viewer-body img.zoom{width:1300px;max-width:none;cursor:zoom-out}
+
+/* Tampilan HP */
+.stage{scroll-margin-top:12px}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .wrap{padding:0 14px}
+  .band .wrap{padding-top:20px;padding-bottom:22px;gap:16px}
+  .org{font-size:11.5px;letter-spacing:.05em;line-height:1.4}
+  .rail{gap:8px}
+  .rail a{padding:10px 12px}
+  .rail .t{font-size:17px}
+  .rail .d{font-size:12.5px}
+  .tools{padding-top:16px}
+  .search{flex-basis:100%;max-width:none}
+  .search input{padding:12px;font-size:16px}
+  .stage{padding-top:22px}
+  h2{font-size:23px}
+  .stage-head{gap:6px 10px}
+  .stage-head p{flex-basis:100%}
+  .cards{grid-template-columns:1fr;gap:10px}
+  .card{padding:14px}
+  .btn{padding:10px 14px;font-size:15px}
+  .card .links{flex-direction:column}
+  .card .links .btn{text-align:center}
+  .team li{font-size:14px;padding:7px 11px}
+  dialog#viewer{width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0;margin:0}
+  .viewer-bar{padding:8px 10px}
+  .viewer-body{padding:0 8px 10px}
+  footer .wrap{padding-top:20px;padding-bottom:24px}
+}
+
+/* HP posisi mendatar (lanskap) */
+@media (orientation:landscape) and (max-height:500px){
+  .band .wrap{padding-top:14px;padding-bottom:14px;gap:10px}
+  h1{font-size:30px}
+  .tagline{font-size:15px;max-width:none}
+  .rail a{padding:8px 12px}
+  dialog#viewer{height:100%;max-height:100%}
+}
+
+/* Catatan & tim */
+.note{margin:30px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;max-width:70ch}
+.note strong{font-family:var(--f-display)}
+.team{padding:30px 0}
+.team ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.team li{font-family:var(--f-display);font-weight:700;font-size:15px;padding:8px 14px;border:1px solid var(--ink);border-radius:3px;background:var(--surface)}
+footer{background:var(--band);color:var(--band-ink);margin-top:10px}
+footer .wrap{padding-top:26px;padding-bottom:30px;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer h2{font-size:20px;color:var(--accent)}
+footer p{margin:4px 0 0;font-size:15px}
+footer .small{font-size:13px;opacity:.75;max-width:46ch}
+
+/* Tema pastel per menu (4 Des 2026): 01 toska, 02 biru, 03 peach, 04 lavender */
+:root{--m-masuk:#9EDCD3;--m-bekerja:#A9C8F5;--m-berkembang:#FBC4A0;--m-info:#D2BDF2;--tint:20%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tint:22%}}
+:root[data-theme="dark"]{--tint:22%}
+#masuk,.rail a[href="#masuk"]{--mc:var(--m-masuk)}
+#bekerja,.rail a[href="#bekerja"]{--mc:var(--m-bekerja)}
+#berkembang,.rail a[href="#berkembang"]{--mc:var(--m-berkembang)}
+#info,.rail a[href="#info"]{--mc:var(--m-info)}
+.rail a{border-top:4px solid var(--mc);background:color-mix(in srgb,var(--mc) 24%,transparent)}
+.rail a:hover{background:color-mix(in srgb,var(--mc) 40%,transparent)}
+.rail .n{color:var(--mc)}
+.stage-head{border-bottom-color:var(--mc)}
+.stage-head .n{background:var(--mc);color:#14233b}
+.stage .card{background:color-mix(in srgb,var(--mc) var(--tint),var(--surface));border-top:4px solid var(--mc)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div class="org">Departemen SDM &amp; Umum · Divisi Gedung &amp; Luar Negeri · PT Waskita Karya (Persero) Tbk</div>
+    <h1>SDM GLN <span>Cerdas</span></h1>
+    <p class="tagline">Kerja cerdas berawal dari kita. Semua layanan SDM &amp; Umum Divisi GLN, dari satu halaman.</p>
+    <nav aria-label="Menu utama">
+      <ol class="rail">
+        <li><a href="#masuk"><span class="n">01</span><span class="t">Masuk</span><span class="d">Pegawai baru</span></a></li>
+        <li><a href="#bekerja"><span class="n">02</span><span class="t">Bekerja</span><span class="d">Administrasi harian</span></a></li>
+        <li><a href="#berkembang"><span class="n">03</span><span class="t">Berkembang</span><span class="d">Kompetensi &amp; tim</span></a></li>
+        <li><a href="#info"><span class="n">04</span><span class="t">Pusat Informasi</span><span class="d">Pedoman &amp; panduan</span></a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tools">
+    <div class="search">
+      <label for="cari">Cari layanan</label>
+      <input id="cari" type="search" placeholder="mis. PKB, kacamata, SAP" autocomplete="off">
+    </div>
+    <div class="legend" aria-label="Arti status">
+      <span class="chip ok">Aktif</span> bisa dibuka
+      <span class="chip draft">Disiapkan</span> belum rilis
+      <span class="kunci-l">Dokumen bertanda gembok dibuka dengan akun @waskita.co.id</span>
+    </div>
+  </div>
+
+  <div id="stages"></div>
+  <p class="empty" id="kosong">Tidak ada layanan yang cocok. Coba kata lain, atau tanyakan ke sdm.gln@waskita.co.id.</p>
+
+  <p class="note"><strong>Tentang tes gaya kerja.</strong> Hasil tes hanya diketahui Anda dan tim SDM. Tes ini dipakai untuk saling memahami cara kerja dalam tim, bukan dasar penempatan atau promosi.</p>
+
+  <section class="team" aria-labelledby="tim">
+    <div class="stage-head"><h2 id="tim">Bagian di Departemen SDM &amp; Umum</h2></div>
+    <ul>
+      <li>Leader</li><li>HCD</li><li>HCS</li><li>GA</li><li>IT</li><li>Sekretaris</li><li>Pengemudi</li><li>OBCS</li>
+    </ul>
+  </section>
+</main>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <strong id="viewer-title"></strong>
+    <button type="button" class="btn" id="viewer-close">Tutup</button>
+  </div>
+  <p class="viewer-note" id="viewer-note" hidden></p>
+  <p class="viewer-hint">Ketuk gambar untuk memperbesar atau mengecilkan.</p>
+  <div class="viewer-body" id="viewer-body"></div>
+</dialog>
+
+<template id="tpl-struktur">
+  <div class="org-chart">
+    <div class="org-top"><div class="org-box">Direktur Operasi II</div></div>
+    <div class="org-top"><div class="org-box lead">Kepala Divisi Gedung &amp; Luar Negeri</div></div>
+    <div class="org-top two"><div class="org-box">Wakil Kepala Divisi 1</div><div class="org-box">Wakil Kepala Divisi 2</div></div>
+    <div class="org-depts">
+      <section class="org-dept"><h3><small>Departemen</small>Keuangan dan Akuntansi</h3></section>
+      <section class="org-dept"><h3><small>Departemen</small>SDM dan Umum</h3></section>
+      <section class="org-dept"><h3><small>Departemen</small>Teknik, Mutu dan K3L</h3></section>
+      <section class="org-dept"><h3><small>Departemen</small>Anggaran</h3></section>
+      <section class="org-dept"><h3><small>Departemen</small>Pemasaran</h3><ul><li>Pemasaran 1</li><li>Pemasaran 2</li></ul></section>
+      <section class="org-dept"><h3><small>Departemen</small>Legal dan Manajemen Risiko</h3></section>
+      <section class="org-dept"><h3><small>Departemen</small>Pengendalian</h3><ul><li>Pengendalian 1</li><li>Pengendalian 2</li><li>Pengendalian 3</li><li>Pengendalian 4</li></ul></section>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-tanya">
+  <div class="tanya">
+    <p class="org-note">Pertanyaan yang sering muncul dan tempat menemukan jawabannya.</p>
+    <dl class="faq">
+      <div><dt>Di mana saya bisa membaca PKB 2025–2027, Kebijakan Waskita, dan Pedoman Tugas &amp; Tanggung Jawab?</dt><dd>Semua ada di <a href="https://linktr.ee/hcm.buildingdiv" target="_blank" rel="noopener">Kebijakan &amp; Pedoman GLN Cerdas</a>.</dd></div>
+      <div><dt>Bagaimana cara mengisi Self Report AKHLAK dan KPI Individu?</dt><dd>Panduannya ada di <a href="https://linktr.ee/hcm.buildingdiv" target="_blank" rel="noopener">Kebijakan &amp; Pedoman GLN Cerdas</a>. Pengisian AKHLAK 2026 ditutup 15 Desember 2026.</dd></div>
+      <div><dt>Bagaimana cara klaim kacamata?</dt><dd>Buka kartu “Alur dan Ketentuan Reimbursement Kacamata” di Pusat Informasi. Batas pengajuan tiap tahun 10 Desember.</dd></div>
+      <div><dt>Bagaimana mempertanggungjawabkan biaya taksi online atau moda lainnya?</dt><dd>Isi <a href="https://tinyurl.com/ptjtaksionline8glnc" target="_blank" rel="noopener">PTJ Taksi Online &amp; Moda Lainnya</a>.</dd></div>
+      <div><dt>Bagaimana mengajukan penggantian biaya jamuan?</dt><dd>Isi <a href="https://tinyurl.com/reimbursmentglnc8" target="_blank" rel="noopener">Reimbursement PTJ Jamuan</a>.</dd></div>
+      <div><dt>Saya baru diantar kendaraan operasional kantor. Apa yang harus diisi?</dt><dd>Isi <a href="https://bit.ly/glncerdas" target="_blank" rel="noopener">Penggunaan Kendaraan Operasional Kantor</a>.</dd></div>
+      <div><dt>Saya lupa password SAP.</dt><dd>Buka “Reset Password SAP” di <a href="https://linktr.ee/gedungcerdas" target="_blank" rel="noopener">SAP GLN Cerdas</a>.</dd></div>
+      <div><dt>Saya lupa password email @waskita.co.id.</dt><dd>Buka “Reset Password Email” di <a href="https://linktr.ee/sdm.gedung" target="_blank" rel="noopener">WeLearn GLN Cerdas</a>.</dd></div>
+      <div><dt>WeLearn tidak bisa login atau bermasalah.</dt><dd>Panduan, halaman login, dan cara mengatasi kendala ada di <a href="https://linktr.ee/sdm.gedung" target="_blank" rel="noopener">WeLearn GLN Cerdas</a>.</dd></div>
+      <div><dt>Di mana mengunduh aplikasi WEST?</dt><dd>Tautan WEST untuk Android dan iOS ada di <a href="https://linktr.ee/sdm.gedung" target="_blank" rel="noopener">WeLearn GLN Cerdas</a>.</dd></div>
+      <div><dt>Saya personil lapangan. Di mana pedoman dan materi untuk saya?</dt><dd>Di <a href="https://linktr.ee/sdmdgcerdas" target="_blank" rel="noopener">Lapangan GLN Cerdas</a>.</dd></div>
+      <div><dt>Saya butuh rujukan kontrak, klaim, atau regulasi jasa konstruksi.</dt><dd>Di <a href="https://linktr.ee/glncerdas" target="_blank" rel="noopener">Legal GLN Cerdas</a>.</dd></div>
+    </dl>
+    <p class="tanya-kontak"><b>Belum terjawab?</b> Kirim email ke sdm.gln@waskita.co.id.</p>
+  </div>
+</template>
+<template id="tpl-kalender">
+  <div class="tanya">
+    <p class="org-note">Tenggat yang perlu Anda ingat. Tenggat lain akan ditambahkan.</p>
+    <div class="scrollx"><table class="kal">
+      <thead><tr><th>Tanggal</th><th>Kegiatan</th><th>Yang harus dilakukan</th></tr></thead>
+      <tbody>
+        <tr><td><b>10 Desember</b><span>tiap tahun</span></td><td>Batas akhir klaim kacamata</td><td>Upload di WEST dan kirim berkas fisik ke Departemen SDMU Kantor Divisi GLN. Lewat tanggal itu tidak diterima.</td></tr>
+        <tr><td><b>15 Desember 2026</b></td><td>Batas akhir Penilaian AKHLAK 2026</td><td>Upload self report (8 kegiatan beserta bukti) di WEST, isi 2 survey di LMS, dan perbarui CV online di WEST.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</template>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>Hubungi SDM GLN</h2>
+      <p><a href="mailto:sdm.gln@waskita.co.id">sdm.gln@waskita.co.id</a></p>
+    </div>
+    <p class="small">Halaman ini dikelola Departemen SDM &amp; Umum Divisi GLN. Tidak ada data pribadi pegawai yang ditampilkan di sini.</p>
+  </div>
+</footer>
+
+<script src="data/layanan.js"></script>
+<script>
+/* Daftar layanan ada di data/layanan.js */
+var KUNCI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+var LABEL = { ok:"Aktif", wait:"Link menyusul", draft:"Disiapkan", mail:"Lewat email" };
+
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+function cardHtml(it){
+  var links = (it.links || (it.url ? [{ label:"Buka", url:it.url, lock:it.lock }] : [])).filter(function(l){ return l.url; });
+  var locked = it.lock || links.some(function(l){ return l.lock; });
+  var live = it.status==="ok" && links.length;
+  var status = live ? "ok" : (it.status==="ok" ? "wait" : it.status);
+  var btns = !live ? "" : links.map(function(l){
+    if(l.url.indexOf("panel:")===0) return '<button type="button" class="btn" data-panel="'+esc(l.url.slice(6))+'" data-title="'+esc(l.title || (it.links ? l.label : it.name))+'">'+esc(l.label)+'</button>';
+    return l.url.indexOf("img:")===0
+      ? '<button type="button" class="btn" data-img="'+esc(l.url.slice(4))+'" data-title="'+esc(it.links ? l.label : it.name)+'"'+(it.note ? ' data-note="'+esc(it.note)+'"' : '')+'>'+esc(l.label)+'</button>'
+      : '<a class="btn" href="'+esc(l.url)+'" target="_blank" rel="noopener"'+(l.lock?' title="Login akun @waskita.co.id"':'')+'>'+esc(l.label)+'</a>';
+  }).join("");
+  return '<article class="card is-'+status+'" data-q="'+esc((it.name+" "+it.text+" "+it.who+" "+links.map(function(l){return l.label;}).join(" ")).toLowerCase())+'">'+
+    '<h3>'+esc(it.name)+'</h3><p>'+esc(it.text)+'</p><p class="who">Untuk: '+esc(it.who)+'</p>'+
+    (locked && live ? '<p class="kunci">'+KUNCI+'Dibuka dengan akun @waskita.co.id</p>' : '')+
+    '<div class="foot"><span class="chip '+status+'">'+LABEL[status]+'</span>'+
+    (it.links ? '' : btns)+'</div>'+(it.links && btns ? '<div class="links">'+btns+'</div>' : '')+'</article>';
+}
+function render(){
+  var html = STAGES.map(function(s){
+    return '<section class="stage" id="'+s.id+'" aria-labelledby="h-'+s.id+'">'+
+      '<div class="stage-head">'+(s.n?'<span class="n">'+s.n+'</span>':'')+'<h2 id="h-'+s.id+'">'+esc(s.title)+'</h2><p>'+esc(s.desc)+'</p></div>'+
+      '<div class="cards">'+s.items.map(cardHtml).join("")+'</div></section>';
+  }).join("");
+  document.getElementById("stages").innerHTML = html;
+}
+function filter(q){
+  q = q.trim().toLowerCase();
+  var any = false;
+  document.querySelectorAll(".stage").forEach(function(sec){
+    var shown = 0;
+    sec.querySelectorAll(".card").forEach(function(c){
+      var hit = !q || c.getAttribute("data-q").indexOf(q) !== -1;
+      c.style.display = hit ? "" : "none";
+      if(hit) shown++;
+    });
+    sec.style.display = shown ? "" : "none";
+    if(shown) any = true;
+  });
+  document.getElementById("kosong").style.display = any ? "none" : "block";
+}
+if (typeof document !== "undefined") {
+  render();
+  document.getElementById("cari").addEventListener("input", function(e){ filter(e.target.value); });
+  var viewer = document.getElementById("viewer"), vbody = document.getElementById("viewer-body");
+  document.getElementById("stages").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-img],button[data-panel]") : null;
+    if(!b) return;
+    var hint = document.querySelector(".viewer-hint"), vnote0 = document.getElementById("viewer-note");
+    if(b.hasAttribute("data-panel")){
+      vbody.innerHTML = document.getElementById("tpl-" + b.getAttribute("data-panel")).innerHTML;
+      hint.hidden = true; vnote0.hidden = true; vbody.scrollTop = 0;
+      document.getElementById("viewer-title").textContent = b.getAttribute("data-title");
+      if(viewer.showModal) viewer.showModal(); else viewer.setAttribute("open","");
+      return;
+    }
+    hint.hidden = false;
+    var files = b.getAttribute("data-img").split("|"), title = b.getAttribute("data-title");
+    vbody.innerHTML = files.map(function(f,i){
+      return '<img src="'+esc(f)+'" alt="'+esc(title)+(files.length>1 ? ', halaman '+(i+1)+' dari '+files.length : '')+'"'+(i ? ' loading="lazy"' : '')+'>';
+    }).join("");
+    var note = b.getAttribute("data-note"), vnote = document.getElementById("viewer-note");
+    vnote.textContent = note || ""; vnote.hidden = !note;
+    vbody.scrollTop = 0;
+    document.getElementById("viewer-title").textContent = b.getAttribute("data-title");
+    if(viewer.showModal) viewer.showModal(); else viewer.setAttribute("open","");
+  });
+  function closeViewer(){ if(viewer.close) viewer.close(); else viewer.removeAttribute("open"); }
+  document.getElementById("viewer-close").addEventListener("click", closeViewer);
+  viewer.addEventListener("click", function(e){ if(e.target === viewer) closeViewer(); });
+  vbody.addEventListener("click", function(e){ if(e.target.tagName === "IMG") e.target.classList.toggle("zoom"); });
+}
+if (typeof module !== "undefined") module.exports = { STAGES:STAGES, cardHtml:cardHtml };
+</script>
+</body>
+</html>
