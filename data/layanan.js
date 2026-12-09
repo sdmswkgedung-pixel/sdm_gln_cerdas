@@ -10,7 +10,7 @@
    links  : beberapa tombol: [ { label:"...", url:"..." }, ... ]
    lock   : true  -> tampil keterangan "Dibuka dengan akun @waskita.co.id"
             (pakai untuk link OneDrive/SharePoint/Forms kantor)
-   url "panel:xxx" membuka panel di halaman (struktur, tanya, kalender).
+   url "panel:xxx" membuka panel di halaman (struktur, tanya, kalender, west).
    Panduan lengkap: PANDUAN-UPDATE.md
    ===================================================================== */
 
@@ -33,7 +33,7 @@ var STAGES = [
     ]},
   { id:"bekerja", n:"02", title:"Bekerja", desc:"Pengajuan dan administrasi sehari-hari.",
     items:[
-      { name:"Kehadiran, Cuti & Lembur di WEST", text:"Diajukan sendiri oleh pegawai di WEST: Clock In/Out, Cuti, Absence (izin), dan Overtime (lembur). Overtime hanya untuk pegawai OS dengan jabatan staf.", who:"Seluruh pegawai", status:"ok", links:[ { label:"Unduh aplikasi WEST", url:"https://linktr.ee/sdm.gedung" } ] },
+      { name:"Kehadiran, Cuti & Lembur di WEST", text:"Diajukan sendiri oleh pegawai di WEST: Clock In/Out, Absence (izin), Dispensasi Presensi, Cuti Online, dan Overtime (lembur, khusus pegawai OS staf). Alur langkah demi langkah ada di tombol Alur Presensi.", who:"Seluruh pegawai", status:"ok", links:[ { label:"Alur Presensi di WEST", url:"panel:west", title:"Alur Presensi di WEST" }, { label:"Unduh aplikasi WEST", url:"https://linktr.ee/sdm.gedung" } ] },
       { name:"PTJ Taksi Online & Moda Lainnya", text:"Pertanggungjawaban biaya taksi online dan moda lainnya untuk keperluan dinas.", who:"Seluruh pegawai", status:"ok", url:"https://tinyurl.com/ptjtaksionline8glnc" },
       { name:"Reimbursement PTJ Jamuan", text:"Pengajuan penggantian biaya jamuan beserta pertanggungjawabannya. Di luar taksi online: biaya taksi online atau moda lainnya diajukan lewat PTJ Taksi Online & Moda Lainnya.", who:"Seluruh pegawai", status:"ok", url:"https://tinyurl.com/reimbursmentglnc8" },
       { name:"Penggunaan Kendaraan Operasional Kantor", text:"Diisi setelah diantar oleh Pilot pulang pergi, dijemput, maupun di-drop.", who:"Seluruh pegawai", status:"ok", url:"https://bit.ly/glncerdas" }

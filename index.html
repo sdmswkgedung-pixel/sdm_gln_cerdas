@@ -116,6 +116,15 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
 .faq dt{font-family:var(--f-display);font-weight:700;font-size:15.5px;line-height:1.3}
 .faq dd{margin:4px 0 0;font-size:14.5px}
 .faq a,.tanya a{font-weight:600}
+.alur{margin:0;display:flex;flex-direction:column;gap:10px}
+.alur section{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:12px 14px;background:var(--paper)}
+.alur h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:16px;line-height:1.3}
+.alur h3 small{display:block;font-weight:600;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.alur p{margin:6px 0 0;font-size:14.5px}
+.alur ol{margin:8px 0 0;padding-left:22px;font-size:14.5px;display:flex;flex-direction:column;gap:4px}
+.alur .pakai{margin:8px 0 0;padding:8px 10px;border-radius:4px;background:var(--surface);border:1px solid var(--line);font-size:13.5px}
+.alur .pakai b{font-family:var(--f-display)}
+.alur kbd{font:inherit;font-weight:700;padding:0 5px;border:1px solid var(--line);border-radius:3px;background:var(--surface);white-space:nowrap}
 .tanya-kontak{margin:0;padding:12px 14px;background:var(--band);color:var(--band-ink);border-radius:4px;font-size:14.5px;overflow-wrap:anywhere}
 .tanya-kontak b{color:var(--accent)}
 .scrollx{overflow-x:auto}
@@ -341,6 +350,51 @@ footer .small{font-size:13px;opacity:.75;max-width:46ch}
       <div><dt>Saya butuh rujukan kontrak, klaim, atau regulasi jasa konstruksi.</dt><dd>Di <a href="https://linktr.ee/glncerdas" target="_blank" rel="noopener">Legal GLN Cerdas</a>.</dd></div>
     </dl>
     <p class="tanya-kontak"><b>Belum terjawab?</b> Kirim email ke sdm.gln@waskita.co.id.</p>
+  </div>
+</template>
+<template id="tpl-west">
+  <div class="tanya">
+    <p class="org-note">Jam kerja di WEST <b>08.00 s/d 17.00</b>. Semua pengajuan di bawah ini dilakukan sendiri oleh pegawai lewat aplikasi WEST di HP.</p>
+    <div class="alur">
+      <section>
+        <h3>1. Clock In &amp; Clock Out harian<small>Tab <kbd>Home</kbd></small></h3>
+        <ol>
+          <li>Buka WEST, login dengan <b>NIP</b> dan <b>password</b> pegawai.</li>
+          <li>Aktifkan GPS HP. Pastikan titik Anda di peta berada <b>maksimal 50 meter</b> dari titik kantor yang sudah ditentukan.</li>
+          <li>Tekan <kbd>Clock In</kbd> <b>sebelum 08.00</b>.</li>
+          <li>Tekan <kbd>Clock Out</kbd> <b>setelah 17.00</b>, dengan syarat jarak yang sama.</li>
+          <li>Jam Clock In dan Clock Out tercatat di bawah peta. Cek dulu sebelum menutup aplikasi.</li>
+        </ol>
+      </section>
+      <section>
+        <h3>2. Absence<small>Tab <kbd>Menu</kbd> → <kbd>Absence</kbd></small></h3>
+        <p class="pakai"><b>Dipakai bila:</b> tidak bisa Clock In jam 08.00 karena kendala di perjalanan, izin atau cuti di luar cuti tahunan, WFA, tugas luar, dan alasan lain yang tersedia di pilihan.</p>
+        <ol>
+          <li>Pilih tanggal dan jenis absence.</li>
+          <li>Tulis <b>Alasan</b> sesuai keperluan, lalu simpan.</li>
+          <li>Diisi <b>pada hari H</b>. Pengajuan disetujui oleh <b>Kepala Departemen</b> Anda.</li>
+        </ol>
+      </section>
+      <section>
+        <h3>3. Dispensasi Presensi<small>Tab <kbd>Menu</kbd> → <kbd>Dispensasi Presensi</kbd></small></h3>
+        <p class="pakai"><b>Dipakai bila:</b> Anda sudah di kantor tetapi Clock In atau Clock Out gagal karena aplikasi atau sinyal bermasalah.</p>
+        <ol>
+          <li>Pilih <b>Tanggal</b> kejadian.</li>
+          <li>Pilih <b>Jenis Alasan</b>: <i>System Bermasalah</i>, <i>Jaringan Bermasalah</i>, atau <i>Other</i>.</li>
+          <li>Tulis <b>Keterangan</b>, lalu tekan <kbd>Simpan Perubahan</kbd>.</li>
+          <li>Kirim juga <b>screenshot kendalanya</b> ke Tim SDMU GLN. Batas pengajuan <b>pada hari kejadian</b>.</li>
+        </ol>
+      </section>
+      <section>
+        <h3>4. Cuti<small>Tab <kbd>Menu</kbd> → <kbd>Cuti Online</kbd></small></h3>
+        <p>Isi sesuai ketentuan dan kebutuhan cuti Anda. Pengajuan disetujui oleh Kepala Departemen.</p>
+      </section>
+      <section>
+        <h3>5. Overtime, khusus pegawai OS<small>Tab <kbd>Menu</kbd> → <kbd>Overtime</kbd></small></h3>
+        <p>Isi tanggal, jam, dan aktivitas lembur. Berlaku untuk pegawai OS dengan jabatan staf.</p>
+      </section>
+    </div>
+    <p class="tanya-kontak"><b>WEST bermasalah?</b> Screenshot layar yang bermasalah, kirim ke Tim SDMU GLN lewat WhatsApp atau email sdm.gln@waskita.co.id.</p>
   </div>
 </template>
 <template id="tpl-kalender">
