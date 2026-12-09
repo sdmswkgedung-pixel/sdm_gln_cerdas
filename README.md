@@ -3,6 +3,7 @@
 Portal layanan SDM & Umum Divisi Gedung & Luar Negeri, PT Waskita Karya (Persero) Tbk.
 
 Website: https://sdmswkgedung-pixel.github.io/sdm_gln_cerdas/
+Link pendek untuk pegawai: https://bit.ly/sdmglnc8 (akun Bitly SDM GLN; tujuan tidak bisa diubah di paket gratis, jadi jangan ganti nama repo ini)
 
 | File | Isi |
 |---|---|
