@@ -50,7 +50,7 @@ var STAGES = [
   { id:"info", n:"04", title:"Pusat Informasi", desc:"Kumpulan link dan informasi dari tim SDM GLN. Pilih menurut topik yang Anda cari.",
     items:[
       { name:"Tanya SDM", text:"Pertanyaan yang sering muncul dan tempat menemukan jawabannya: PKB, AKHLAK, klaim, password SAP dan email, WeLearn, WEST.", who:"Seluruh pegawai", status:"ok", url:"panel:tanya" },
-      { name:"Kalender SDM", text:"Tenggat yang perlu diingat: klaim kacamata 10 Desember, Penilaian AKHLAK 15 Desember 2026.", who:"Seluruh pegawai", status:"ok", url:"panel:kalender" },
+      { name:"Kalender SDM", text:"Tenggat yang perlu diingat: klaim kacamata & alat bantu dengar awal Desember (tanggal pasti lewat surat MSDM), Penilaian AKHLAK 15 Desember 2026.", who:"Seluruh pegawai", status:"ok", url:"panel:kalender" },
       { name:"Kebijakan & Pedoman GLN Cerdas", text:"PKB 2025–2027, Pedoman Tugas & Tanggung Jawab, Kebijakan Waskita, PW terbaru.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/hcm.buildingdiv" },
       { name:"AKHLAK & KPI Individu", text:"Panduan pengisian Self Report AKHLAK dan KPI Individu & PKP, serta penjelasan manfaat penilaian AKHLAK bagi pegawai.", who:"Seluruh pegawai", status:"ok", links:[
           { label:"Panduan AKHLAK & KPI", url:"https://linktr.ee/hcm.buildingdiv" },
@@ -58,7 +58,7 @@ var STAGES = [
       { name:"SAP GLN Cerdas", text:"Materi modul, ketentuan, EUT, instalasi, dan reset password SAP.", who:"Pengguna SAP", status:"ok", url:"https://linktr.ee/gedungcerdas" },
       { name:"Lapangan GLN Cerdas", text:"PW, Pedoman Tugas & Tanggung Jawab, dan materi untuk personil lapangan.", who:"Personil proyek", status:"ok", url:"https://linktr.ee/sdmdgcerdas" },
       { name:"Legal GLN Cerdas", text:"PW Kontrak & Klaim, regulasi jasa konstruksi, materi kontrak dan klaim.", who:"Personil proyek & kantor divisi", status:"ok", url:"https://linktr.ee/glncerdas" },
-      { name:"Alur dan Ketentuan Reimbursement Kacamata & Alat Bantu Dengar", text:"Langkah pengajuan, berkas yang harus dikirim, plafon per grade, dan batas waktu klaim kacamata.", who:"Seluruh pegawai", status:"ok", lock:true, url:OD.kacamata },
+      { name:"Alur dan Ketentuan Reimbursement Kacamata & Alat Bantu Dengar", text:"Langkah pengajuan, berkas wajib menurut SE 67/2025, plafon per Plan jabatan (SK 136/2026), batas waktu, dan ketentuan PT/PTT. 4 halaman, diperbarui Desember 2026.", who:"Seluruh pegawai", status:"ok", lock:true, url:OD.kacamata },
       { name:"Peta Pegawai Proyek GLN", text:"Peta sebaran pegawai proyek GLN per provinsi, jumlah pegawai Kantor Divisi, dan daftar nama proyek. Tanpa nama pegawai.", who:"Seluruh pegawai", status:"ok", links:[
           { label:"Lihat Peta", url:OD.peta, lock:true },
           { label:"Peta & Daftar Proyek per Provinsi", url:OD.petaProvinsi, lock:true } ] }
