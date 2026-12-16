@@ -49,7 +49,7 @@ var STAGES = [
   { id:"info", n:"04", title:"Pusat Informasi", desc:"Kumpulan link dan informasi dari tim SDM GLN. Pilih menurut topik yang Anda cari.",
     items:[
       { name:"Tanya SDM", text:"Pertanyaan yang sering muncul dan tempat menemukan jawabannya: PKB, AKHLAK, klaim, password SAP dan email, WeLearn, WEST.", who:"Seluruh pegawai", status:"ok", url:"panel:tanya" },
-      { name:"Kalender SDM", text:"Tenggat yang perlu diingat: klaim kacamata & alat bantu dengar awal Desember (tanggal pasti lewat surat MSDM), Penilaian AKHLAK 15 Desember 2026.", who:"Seluruh pegawai", status:"ok", url:"panel:kalender" },
+      { name:"Kalender SDM", text:"Tenggat yang perlu diingat: klaim kacamata & alat bantu dengar awal Desember dan Penilaian AKHLAK sekitar 15 Desember, tiap tahun (tanggal pasti lewat surat MSDM).", who:"Seluruh pegawai", status:"ok", url:"panel:kalender" },
       { name:"Kebijakan & Pedoman GLN Cerdas", text:"PKB 2025–2027, Pedoman Tugas & Tanggung Jawab, Kebijakan Waskita, PW terbaru.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/hcm.buildingdiv" },
       { name:"AKHLAK & KPI Individu", text:"Panduan pengisian Self Report AKHLAK dan KPI Individu & PKP, serta penjelasan manfaat penilaian AKHLAK bagi pegawai.", who:"Seluruh pegawai", status:"ok", links:[
           { label:"Panduan AKHLAK & KPI", url:"https://linktr.ee/hcm.buildingdiv" },
