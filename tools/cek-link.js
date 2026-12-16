@@ -18,7 +18,7 @@ for (const f of files) {
 }
 
 // Host yang menolak pengecekan otomatis (403/406) walau link hidup: catat sebagai "tidak bisa dicek", bukan mati.
-const TOLAK_OTOMATIS = /tinyurl\.com|linktr\.ee/;   // tinyurl 403, linktr.ee 406 dari server GitHub
+const TOLAK_OTOMATIS = /tinyurl\.com|linktr\.ee|api\.github\.com/;   // tinyurl 403, linktr.ee 406 dari server GitHub; api.github.com 403 tanpa User-Agent (dipakai browser untuk tanggal pembaruan)
 
 async function cek(u) {
   const ctrl = new AbortController();
