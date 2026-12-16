@@ -35,14 +35,14 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --ink:#e8edf6; --ink-soft:#a3afc6; --paper:#0d1626; --surface:#162238; --line:#2b3a57;
-    --band:#0a1220; --band-ink:#eef2f8; --accent:#f5b63a; --accent-ink:#2b1c00;
+    --band:#021037; --band-ink:#eef2f8; --accent:#f5b63a; --accent-ink:#2b1c00;
     --ok:#7fd6a8; --ok-bg:#12382a; --wait:#f2c66a; --wait-bg:#3d2e0c; --draft:#b3c0da; --draft-bg:#243352;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --ink:#e8edf6; --ink-soft:#a3afc6; --paper:#0d1626; --surface:#162238; --line:#2b3a57;
-  --band:#0a1220; --band-ink:#eef2f8; --accent:#f5b63a; --accent-ink:#2b1c00;
+  --band:#021037; --band-ink:#eef2f8; --accent:#f5b63a; --accent-ink:#2b1c00;
   --ok:#7fd6a8; --ok-bg:#12382a; --wait:#f2c66a; --wait-bg:#3d2e0c; --draft:#b3c0da; --draft-bg:#243352;
   color-scheme:dark;
 }
@@ -61,17 +61,19 @@ a{color:inherit}
 .band .atas>div{display:flex;flex-direction:column;gap:10px}
 /* Foto header: tim GLN dengan latar Tower BNI 46. Sisi kiri foto polos navy (#021037) agar teks terbaca.
    Foto hanya di bagian judul (.band-foto); deretan menu di bawahnya tetap navy polos. */
-.band-foto{background-color:#021037;background-image:linear-gradient(90deg,#021037 0,#021037 32%,rgba(2,16,55,0) 60%),url(img/header.webp);background-repeat:no-repeat;background-position:right 30%;background-size:cover}
-.band-foto .wrap{padding-top:34px;padding-bottom:34px;min-height:300px;box-sizing:border-box;display:flex;align-items:center}
+.band-foto{background-color:#021037;background-image:linear-gradient(180deg,rgba(2,16,55,0) 62%,rgba(2,16,55,.55) 86%,#021037 100%),linear-gradient(90deg,#021037 0,#021037 30%,rgba(2,16,55,0) 56%),url(img/header.webp);background-repeat:no-repeat;background-position:right 22%;background-size:cover}
+.band-foto .wrap{padding-top:40px;padding-bottom:56px;min-height:360px;box-sizing:border-box;display:flex;align-items:center}
 .band .atas{grid-template-columns:minmax(0,58ch) 1fr;width:100%}
 .band .atas>div{text-shadow:0 1px 10px rgba(2,16,55,.6)}
 .band>.wrap{padding-top:0;padding-bottom:30px}
 .hero-foto{display:none}
 @media (max-width:760px){
   .band-foto{background-image:none}
-  .band-foto .wrap{min-height:0;padding-top:22px;padding-bottom:18px}
-  .band .atas{grid-template-columns:1fr;gap:14px}
-  .hero-foto{display:block;width:100%;height:220px;object-fit:cover;object-position:center 30%;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .band-foto .wrap{min-height:0;padding-top:22px;padding-bottom:0}
+  .band .atas{grid-template-columns:1fr;gap:12px}
+  .band>.wrap{padding-top:16px;padding-bottom:22px}
+  .band .tagline{font-size:17px}
+  .hero-foto{display:block;width:100%;height:210px;object-fit:cover;object-position:center 30%;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 }
 }
 .org{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
@@ -226,7 +228,8 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
 @media (max-width:560px){
   body{font-size:15.5px}
   .wrap{padding:0 14px}
-  .band .wrap{padding-top:20px;padding-bottom:22px;gap:16px}
+  .band .band-foto .wrap{padding-top:20px;padding-bottom:0;gap:16px}
+  .band>.wrap{padding-top:14px;padding-bottom:20px;gap:16px}
   .org{font-size:11.5px;letter-spacing:.05em;line-height:1.4}
   .rail{gap:8px}
   .rail a{padding:10px 12px}
