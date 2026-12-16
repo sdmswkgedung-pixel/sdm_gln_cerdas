@@ -36,3 +36,12 @@ Claude mengedit, mengetes di browser, lalu menyimpan ke GitHub.
 | `links` | Beberapa tombol: `[ { label:"…", url:"…" }, … ]` |
 | `lock` | `true` untuk link OneDrive/SharePoint kantor (muncul keterangan gembok) |
 Link kosong (`""`) tidak ditampilkan, jadi aman dipakai untuk "link menyusul".
+
+## Penghitung klik & kunjungan
+Angka "Dibuka N kali" di kartu dan "Dikunjungi N kali" di kaki halaman berasal dari Google Sheet
+"Hitung SDM GLN Cerdas" (akun Google SDM GLN) lewat Apps Script. Cara pasang ada di `tools/hitung-klik.gs`.
+- Mengaktifkan: isi `var HITUNG = "https://script.google.com/macros/s/.../exec";` di `data/layanan.js`.
+- Mematikan: kosongkan jadi `""`. Angka hilang, website tetap jalan.
+- Satu perangkat dihitung sekali per kartu per hari. Yang dikirim hanya kode kartu dan tanggal.
+- Kode kartu dibuat dari judulnya; **mengganti judul kartu = hitungan mulai dari nol** (baris lama tetap ada di Sheet).
+- Angka di website diperbarui paling cepat 60 detik setelah klik.

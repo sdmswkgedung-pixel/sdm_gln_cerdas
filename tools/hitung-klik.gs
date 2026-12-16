@@ -1,0 +1,86 @@
+/**
+ * Penghitung klik & kunjungan SDM GLN Cerdas  —  Google Apps Script
+ * ------------------------------------------------------------------
+ * Cara pasang (sekali saja, ±5 menit, pakai akun Google SDM GLN):
+ *  1. Buka sheets.new  → beri nama "Hitung SDM GLN Cerdas".
+ *  2. Menu Extensions → Apps Script. Hapus isi Code.gs, tempel seluruh file ini, Ctrl+S.
+ *  3. Deploy → New deployment → ikon gerigi → Web app.
+ *     Execute as: Me.   Who has access: Anyone.   Deploy → Authorize → Allow.
+ *  4. Salin "Web app URL" (akhiran /exec) dan tempel ke data/layanan.js: var HITUNG = "...";
+ *  Setiap mengubah script ini: Deploy → Manage deployments → Edit → Version: New → Deploy.
+ *
+ * Yang disimpan: hanya kode kartu dan tanggal. Tanpa nama, NIP, atau IP.
+ * Sheet "Total": kode | jumlah            Sheet "Harian": tanggal | kode | jumlah
+ * Kode "__kunjungan" = kunjungan halaman.
+ */
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  var a = p.a || "get";
+  var out;
+  if (a === "hit" || a === "view") {
+    var k = a === "view" ? "__kunjungan" : String(p.k || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
+    if (!k) return jawab({ ok: false });
+    tambah_(k);
+    out = { ok: true };
+  } else {
+    out = baca_();
+  }
+  return jawab(out);
+}
+
+function jawab(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function sheet_(nama, header) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(nama);
+  if (!sh) { sh = ss.insertSheet(nama); sh.appendRow(header); sh.setFrozenRows(1); }
+  return sh;
+}
+
+function tambah_(k) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var tgl = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyy-MM-dd");
+    naik_(sheet_("Total", ["kode", "jumlah"]), [k], 1);
+    naik_(sheet_("Harian", ["tanggal", "kode", "jumlah"]), [tgl, k], 2);
+    CacheService.getScriptCache().remove("data");
+  } finally { lock.releaseLock(); }
+}
+
+// Cari baris yang kolom kuncinya cocok; tambah 1 di kolom jumlah, atau buat baris baru.
+function naik_(sh, kunci, kolomJumlah) {
+  var n = sh.getLastRow();
+  if (n > 1) {
+    var rows = sh.getRange(2, 1, n - 1, kolomJumlah + 1).getValues();
+    for (var i = 0; i < rows.length; i++) {
+      var cocok = true;
+      for (var j = 0; j < kunci.length; j++) if (String(rows[i][j]) !== kunci[j]) { cocok = false; break; }
+      if (cocok) { sh.getRange(i + 2, kolomJumlah + 1).setValue(Number(rows[i][kolomJumlah]) + 1); return; }
+    }
+  }
+  sh.appendRow(kunci.concat([1]));
+}
+
+function baca_() {
+  var cache = CacheService.getScriptCache();
+  var c = cache.get("data");
+  if (c) return JSON.parse(c);
+  var tgl = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyy-MM-dd");
+  var klik = {}, total = 0, hariIni = 0;
+  var shT = sheet_("Total", ["kode", "jumlah"]);
+  var nT = shT.getLastRow();
+  if (nT > 1) shT.getRange(2, 1, nT - 1, 2).getValues().forEach(function (r) {
+    if (r[0] === "__kunjungan") total = Number(r[1]); else klik[r[0]] = Number(r[1]);
+  });
+  var shH = sheet_("Harian", ["tanggal", "kode", "jumlah"]);
+  var nH = shH.getLastRow();
+  if (nH > 1) shH.getRange(2, 1, nH - 1, 3).getValues().forEach(function (r) {
+    if (String(r[0]) === tgl && r[1] === "__kunjungan") hariIni = Number(r[2]);
+  });
+  var out = { klik: klik, kunjungan: { total: total, hariIni: hariIni }, tanggal: tgl };
+  cache.put("data", JSON.stringify(out), 60);   // dibaca ulang paling cepat tiap 60 detik
+  return out;
+}

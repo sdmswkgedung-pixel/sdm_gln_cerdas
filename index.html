@@ -95,6 +95,10 @@ h2{font-family:var(--f-display);font-weight:800;font-size:26px;margin:0;line-hei
 .card .kunci{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-soft);margin:6px 0 0}
 .card .foot{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .chip{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.dibuka{font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.dibuka[hidden]{display:none}
+.kunjungan{font-size:13px;opacity:.75;margin-top:8px}
+.kunjungan[hidden]{display:none}
 .chip.ok{color:var(--ok);background:var(--ok-bg)}
 .chip.wait{color:var(--wait);background:var(--wait-bg)}
 .chip.mail{color:var(--wait);background:var(--wait-bg)}
@@ -428,6 +432,7 @@ footer .small{font-size:13px;opacity:.75;max-width:46ch}
       <p><a href="mailto:sdm.gln@waskita.co.id">sdm.gln@waskita.co.id</a></p>
     </div>
     <p class="small">Halaman ini dikelola Departemen SDM &amp; Umum Divisi GLN. Tidak ada data pribadi pegawai yang ditampilkan di sini.</p>
+    <p class="small kunjungan" id="kunjungan" hidden></p>
   </div>
 </footer>
 
@@ -437,6 +442,7 @@ footer .small{font-size:13px;opacity:.75;max-width:46ch}
 var KUNCI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 var LABEL = { ok:"Aktif", wait:"Link menyusul", draft:"Disiapkan", mail:"Lewat email" };
 
+function kode(n){ return String(n).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60); }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 
 function cardHtml(it){
@@ -450,10 +456,10 @@ function cardHtml(it){
       ? '<button type="button" class="btn" data-img="'+esc(l.url.slice(4))+'" data-title="'+esc(it.links ? l.label : it.name)+'"'+(it.note ? ' data-note="'+esc(it.note)+'"' : '')+'>'+esc(l.label)+'</button>'
       : '<a class="btn" href="'+esc(l.url)+'" target="_blank" rel="noopener"'+(l.lock?' title="Login akun @waskita.co.id"':'')+'>'+esc(l.label)+'</a>';
   }).join("");
-  return '<article class="card is-'+status+'" data-q="'+esc((it.name+" "+it.text+" "+it.who+" "+links.map(function(l){return l.label;}).join(" ")).toLowerCase())+'">'+
+  return '<article class="card is-'+status+'" data-k="'+kode(it.name)+'" data-q="'+esc((it.name+" "+it.text+" "+it.who+" "+links.map(function(l){return l.label;}).join(" ")).toLowerCase())+'">'+
     '<h3>'+esc(it.name)+'</h3><p>'+esc(it.text)+'</p><p class="who">Untuk: '+esc(it.who)+'</p>'+
     (locked && live ? '<p class="kunci">'+KUNCI+'Dibuka dengan akun @waskita.co.id</p>' : '')+
-    '<div class="foot"><span class="chip '+status+'">'+LABEL[status]+'</span>'+
+    '<div class="foot"><span class="chip '+status+'">'+LABEL[status]+'</span><span class="dibuka" hidden></span>'+
     (it.links ? '' : btns)+'</div>'+(it.links && btns ? '<div class="links">'+btns+'</div>' : '')+'</article>';
 }
 function render(){
@@ -479,8 +485,45 @@ function filter(q){
   });
   document.getElementById("kosong").style.display = any ? "none" : "block";
 }
+/* Penghitung klik & kunjungan (Google Apps Script, lihat tools/hitung-klik.gs).
+   Tidak aktif bila HITUNG kosong. Hanya kode kartu dan tanggal yang dikirim.
+   Satu perangkat dihitung sekali per kartu per hari (localStorage). */
+function hitungAktif(){ return typeof HITUNG === "string" && HITUNG.indexOf("https://") === 0; }
+function hariIni(){ return new Date().toISOString().slice(0,10); }
+function sekaliSehari(key){
+  try { var k = "hit:"+key+":"+hariIni(); if(localStorage.getItem(k)) return false; localStorage.setItem(k, "1"); return true; }
+  catch(e){ return true; }
+}
+function kirimHit(q){
+  try { fetch(HITUNG + "?" + q + "&t=" + Date.now(), { mode:"no-cors", keepalive:true, credentials:"omit" }).catch(function(){}); } catch(e){}
+}
+function tampilHitung(){
+  if(!hitungAktif()) return;
+  fetch(HITUNG + "?a=get&t=" + Date.now(), { credentials:"omit" }).then(function(r){ return r.json(); }).then(function(d){
+    if(!d || !d.klik) return;
+    document.querySelectorAll(".card[data-k]").forEach(function(c){
+      var n = d.klik[c.getAttribute("data-k")] || 0, el = c.querySelector(".dibuka");
+      if(n && el){ el.textContent = "Dibuka " + n.toLocaleString("id-ID") + " kali"; el.hidden = false; }
+    });
+    var k = d.kunjungan || {}, f = document.getElementById("kunjungan");
+    if(f && k.total){ f.textContent = "Dikunjungi " + Number(k.total).toLocaleString("id-ID") + " kali sejak diluncurkan, " + Number(k.hariIni||0).toLocaleString("id-ID") + " kali hari ini."; f.hidden = false; }
+  }).catch(function(){});
+}
 if (typeof document !== "undefined") {
   render();
+  if(hitungAktif()){
+    if(sekaliSehari("__kunjungan")) kirimHit("a=view");
+    tampilHitung();
+    document.getElementById("stages").addEventListener("click", function(e){
+      var t = e.target.closest ? e.target.closest(".card .btn") : null; if(!t) return;
+      var c = t.closest(".card"), k = c && c.getAttribute("data-k"); if(!k) return;
+      if(sekaliSehari(k)){
+        kirimHit("a=hit&k=" + encodeURIComponent(k));
+        var el = c.querySelector(".dibuka"), n = parseInt((el.textContent.match(/[\d.]+/)||["0"])[0].replace(/\./g,""),10) || 0;
+        el.textContent = "Dibuka " + (n+1).toLocaleString("id-ID") + " kali"; el.hidden = false;
+      }
+    }, true);
+  }
   document.getElementById("cari").addEventListener("input", function(e){ filter(e.target.value); });
   var viewer = document.getElementById("viewer"), vbody = document.getElementById("viewer-body");
   document.getElementById("stages").addEventListener("click", function(e){

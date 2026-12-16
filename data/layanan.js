@@ -24,6 +24,10 @@ var OD = {
   gayaHasil:    "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQAZ47gssSDARZZcoiNyr67GAVSlrCzSl6ShpzCPhZ6xcKk?e=u1qqss"   /* Hasil Gaya Kerja - Kantor Divisi.pdf */
 };
 
+/* Penghitung klik & kunjungan. Isi dengan Web app URL Apps Script (akhiran /exec),
+   cara pasang ada di tools/hitung-klik.gs. Kosongkan ("") untuk mematikan. */
+var HITUNG = "";
+
 var STAGES = [
   { id:"masuk", n:"01", title:"Masuk", desc:"Untuk pegawai baru: fresh graduate/ODP dan personil proyek.",
     items:[
