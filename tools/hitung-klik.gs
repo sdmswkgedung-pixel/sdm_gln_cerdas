@@ -2,8 +2,9 @@
  * Penghitung klik & kunjungan SDM GLN Cerdas  —  Google Apps Script
  * ------------------------------------------------------------------
  * Cara pasang (sekali saja, ±5 menit, pakai akun Google SDM GLN):
- *  1. Buka sheets.new  → beri nama "Hitung SDM GLN Cerdas".
- *  2. Menu Extensions → Apps Script. Hapus isi Code.gs, tempel seluruh file ini, Ctrl+S.
+ *  1. Buka script.google.com → Proyek baru (atau dari Sheet: Extensions → Apps Script).
+ *  2. Hapus isi Code.gs, tempel seluruh file ini, Ctrl+S. Spreadsheet dibuat otomatis
+ *     di Drive saat pertama dipanggil ("Hitung SDM GLN Cerdas").
  *  3. Deploy → New deployment → ikon gerigi → Web app.
  *     Execute as: Me.   Who has access: Anyone.   Deploy → Authorize → Allow.
  *  4. Salin "Web app URL" (akhiran /exec) dan tempel ke data/layanan.js: var HITUNG = "...";
@@ -32,8 +33,21 @@ function jawab(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-function sheet_(nama, header) {
+// Spreadsheet-nya: yang menempel pada script (bila dibuat dari Sheet), atau
+// dibuat otomatis di Drive dengan nama "Hitung SDM GLN Cerdas" lalu id-nya disimpan.
+function buku_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss) return ss;
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty("SHEET_ID");
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) {} }
+  ss = SpreadsheetApp.create("Hitung SDM GLN Cerdas");
+  props.setProperty("SHEET_ID", ss.getId());
+  return ss;
+}
+
+function sheet_(nama, header) {
+  var ss = buku_();
   var sh = ss.getSheetByName(nama);
   if (!sh) { sh = ss.insertSheet(nama); sh.appendRow(header); sh.setFrozenRows(1); }
   return sh;
