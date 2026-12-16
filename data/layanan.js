@@ -26,7 +26,7 @@ var OD = {
 
 /* Penghitung klik & kunjungan. Isi dengan Web app URL Apps Script (akhiran /exec),
    cara pasang ada di tools/hitung-klik.gs. Kosongkan ("") untuk mematikan. */
-var HITUNG = "";
+var HITUNG = "https://script.google.com/macros/s/AKfycbwMsFcBvhxFsrz_2TcP5Jyx-qPcUKyOmm7t13X7Hr1IplBrwHhgr6XToOuqwncooC7S/exec";
 
 var STAGES = [
   { id:"masuk", n:"01", title:"Masuk", desc:"Untuk pegawai baru: fresh graduate/ODP dan personil proyek.",

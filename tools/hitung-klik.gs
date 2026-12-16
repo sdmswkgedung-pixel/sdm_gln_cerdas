@@ -65,13 +65,18 @@ function tambah_(k) {
 }
 
 // Cari baris yang kolom kuncinya cocok; tambah 1 di kolom jumlah, atau buat baris baru.
+// Sheet mengubah "2026-12-16" menjadi tanggal; kembalikan ke teks agar bisa dibandingkan.
+function teks_(v) {
+  return v instanceof Date ? Utilities.formatDate(v, "Asia/Jakarta", "yyyy-MM-dd") : String(v);
+}
+
 function naik_(sh, kunci, kolomJumlah) {
   var n = sh.getLastRow();
   if (n > 1) {
     var rows = sh.getRange(2, 1, n - 1, kolomJumlah + 1).getValues();
     for (var i = 0; i < rows.length; i++) {
       var cocok = true;
-      for (var j = 0; j < kunci.length; j++) if (String(rows[i][j]) !== kunci[j]) { cocok = false; break; }
+      for (var j = 0; j < kunci.length; j++) if (teks_(rows[i][j]) !== kunci[j]) { cocok = false; break; }
       if (cocok) { sh.getRange(i + 2, kolomJumlah + 1).setValue(Number(rows[i][kolomJumlah]) + 1); return; }
     }
   }
@@ -92,7 +97,7 @@ function baca_() {
   var shH = sheet_("Harian", ["tanggal", "kode", "jumlah"]);
   var nH = shH.getLastRow();
   if (nH > 1) shH.getRange(2, 1, nH - 1, 3).getValues().forEach(function (r) {
-    if (String(r[0]) === tgl && r[1] === "__kunjungan") hariIni = Number(r[2]);
+    if (teks_(r[0]) === tgl && r[1] === "__kunjungan") hariIni = Number(r[2]);
   });
   var out = { klik: klik, kunjungan: { total: total, hariIni: hariIni }, tanggal: tgl };
   cache.put("data", JSON.stringify(out), 60);   // dibaca ulang paling cepat tiap 60 detik
