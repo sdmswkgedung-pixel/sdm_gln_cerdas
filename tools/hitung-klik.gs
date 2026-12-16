@@ -97,7 +97,7 @@ function baca_() {
   var shH = sheet_("Harian", ["tanggal", "kode", "jumlah"]);
   var nH = shH.getLastRow();
   if (nH > 1) shH.getRange(2, 1, nH - 1, 3).getValues().forEach(function (r) {
-    if (teks_(r[0]) === tgl && r[1] === "__kunjungan") hariIni = Number(r[2]);
+    if (teks_(r[0]) === tgl && r[1] === "__kunjungan") hariIni += Number(r[2]);
   });
   var out = { klik: klik, kunjungan: { total: total, hariIni: hariIni }, tanggal: tgl };
   cache.put("data", JSON.stringify(out), 60);   // dibaca ulang paling cepat tiap 60 detik
