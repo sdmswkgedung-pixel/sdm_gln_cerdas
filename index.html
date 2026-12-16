@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SDM GLN Cerdas</title>
-<meta name="theme-color" content="#12274a">
+<meta name="theme-color" content="#021037">
 <meta name="description" content="Semua layanan SDM & Umum Divisi Gedung & Luar Negeri Waskita, dari satu halaman.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
@@ -21,7 +21,7 @@
   --paper:#f3f5f8;        /* latar halaman */
   --surface:#ffffff;      /* kartu */
   --line:#d5dbe5;         /* garis */
-  --band:#12274a;         /* pita kepala */
+  --band:#021037;         /* pita kepala, sama dengan sisi kiri foto header */
   --band-ink:#eef2f8;
   --accent:#f0a81c;       /* kuning helm proyek */
   --accent-ink:#3a2700;
@@ -59,8 +59,21 @@ a{color:inherit}
 .band .wrap{padding-top:28px;padding-bottom:30px;display:flex;flex-direction:column;gap:22px}
 .band .atas{display:grid;grid-template-columns:1fr auto;gap:22px 36px;align-items:center}
 .band .atas>div{display:flex;flex-direction:column;gap:10px}
-.hero{width:min(340px,100%);height:auto;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);justify-self:end}
-@media (max-width:760px){.band .atas{grid-template-columns:1fr;gap:14px}.hero{width:min(240px,100%);justify-self:center}}
+/* Foto header: tim GLN dengan latar Tower BNI 46. Sisi kiri foto polos navy (#021037) agar teks terbaca.
+   Foto hanya di bagian judul (.band-foto); deretan menu di bawahnya tetap navy polos. */
+.band-foto{background-color:#021037;background-image:linear-gradient(90deg,#021037 0,#021037 32%,rgba(2,16,55,0) 60%),url(img/header.webp);background-repeat:no-repeat;background-position:right 30%;background-size:cover}
+.band-foto .wrap{padding-top:34px;padding-bottom:34px;min-height:300px;box-sizing:border-box;display:flex;align-items:center}
+.band .atas{grid-template-columns:minmax(0,58ch) 1fr;width:100%}
+.band .atas>div{text-shadow:0 1px 10px rgba(2,16,55,.6)}
+.band>.wrap{padding-top:0;padding-bottom:30px}
+.hero-foto{display:none}
+@media (max-width:760px){
+  .band-foto{background-image:none}
+  .band-foto .wrap{min-height:0;padding-top:22px;padding-bottom:18px}
+  .band .atas{grid-template-columns:1fr;gap:14px}
+  .hero-foto{display:block;width:100%;height:220px;object-fit:cover;object-position:center 30%;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+}
 .org{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1;margin:0;letter-spacing:-.01em}
 h1 span{color:var(--accent)}
@@ -283,15 +296,17 @@ footer .aksi[hidden]{display:none}
 <body>
 
 <header class="band">
-  <div class="wrap">
+  <div class="band-foto"><div class="wrap">
     <div class="atas">
       <div>
         <div class="org">Departemen SDM &amp; Umum · Divisi Gedung &amp; Luar Negeri · PT Waskita Karya (Persero) Tbk</div>
         <h1>SDM GLN <span>Cerdas</span></h1>
         <p class="tagline">Kerja cerdas berawal dari kita. Semua layanan SDM &amp; Umum Divisi GLN, dari satu halaman.</p>
       </div>
-      <img class="hero" src="img/hero.svg" width="420" height="260" alt="">
+      <img class="hero-foto" src="img/header-hp.webp" width="800" height="702" alt="Tim GLN berdiskusi di kantor dengan latar Tower BNI 46">
     </div>
+  </div></div>
+  <div class="wrap">
     <nav aria-label="Menu utama">
       <ol class="rail">
         <li><a href="#masuk"><span class="n">01</span><span class="t">Masuk</span><span class="d">Pegawai baru</span></a></li>
