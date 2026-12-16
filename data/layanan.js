@@ -20,7 +20,6 @@ var OD = {
   onboarding: "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQD6VjLyra0zSanU1P1MKfupAULA4CIeUT_DsWxn2z7YI94?e=TRqoNw",
   akhlak:     "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQCHl-gpBTCDTZ_sfpbgVMNGAbXgZhl94pyl0lnQW-s2WlQ?e=EnNBwV",
   kacamata:   "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQCGjGUV_hXATp7KHyCHVbfBATqBs10LnnNA5Do6N7tzCQc?e=1x0uIm",
-  peta:       "https://ptwaskita-my.sharepoint.com/:i:/g/personal/sdm_gln_waskita_co_id/IQBIHhgMOD9fR4-I9RP2KZppASv4Hr73zo4XTUA8mNLlgc8?e=mggyRN",
   petaProvinsi: "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQDMsD-e8h8RRppft2MDc9jpAeum3OPcQqULem-aCqCN17k?e=lsbGet",  /* Peta per Provinsi.pdf */
   gayaHasil:    "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQAZ47gssSDARZZcoiNyr67GAVSlrCzSl6ShpzCPhZ6xcKk?e=u1qqss"   /* Hasil Gaya Kerja - Kantor Divisi.pdf */
 };
