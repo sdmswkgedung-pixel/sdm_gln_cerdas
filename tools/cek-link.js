@@ -17,8 +17,8 @@ for (const f of files) {
   }
 }
 
-// Host yang menolak pengecekan otomatis (403) walau link hidup: catat sebagai "tidak bisa dicek", bukan mati.
-const TOLAK_OTOMATIS = /tinyurl\.com/;
+// Host yang menolak pengecekan otomatis (403/406) walau link hidup: catat sebagai "tidak bisa dicek", bukan mati.
+const TOLAK_OTOMATIS = /tinyurl\.com|linktr\.ee/;   // tinyurl 403, linktr.ee 406 dari server GitHub
 
 async function cek(u) {
   const ctrl = new AbortController();
@@ -38,7 +38,7 @@ async function cek(u) {
   for (const h of hasil) {
     const ok = h.status >= 200 && h.status < 400;
     if (ok) continue;
-    if (h.status === 403 && TOLAK_OTOMATIS.test(h.u)) ragu.push(h); else mati.push(h);
+    if ((h.status === 403 || h.status === 406) && TOLAK_OTOMATIS.test(h.u)) ragu.push(h); else mati.push(h);
   }
 
   // Tanggal: tools/tenggat.txt, format  YYYY-MM-DD | keterangan | di mana teksnya
