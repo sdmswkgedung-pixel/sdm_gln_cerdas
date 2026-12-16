@@ -45,3 +45,16 @@ Angka "Dibuka N kali" di kartu dan "Dikunjungi N kali" di kaki halaman berasal d
 - Satu perangkat dihitung sekali per kartu per hari. Yang dikirim hanya kode kartu dan tanggal.
 - Kode kartu dibuat dari judulnya; **mengganti judul kartu = hitungan mulai dari nol** (baris lama tetap ada di Sheet).
 - Angka di website diperbarui paling cepat 60 detik setelah klik.
+
+- Tab **Ringkasan** di Sheet itu berisi rumus otomatis (kunjungan hari ini, 7 hari, kartu terpopuler, grafik per hari).
+  Jangan diketik manual; cukup dibuka. Sebelum peluncuran, hapus baris uji coba di tab Total dan Harian (tab Ringkasan ikut bersih).
+
+## Tambahan kecil di kaki halaman
+- **Tanggal "Isi halaman diperbarui terakhir"** diambil otomatis dari tanggal commit terakhir di GitHub. Tidak perlu diubah tangan;
+  kalau GitHub tidak bisa dihubungi, baris itu tidak muncul.
+- **Pasang di layar utama HP (PWA)**: file `manifest.webmanifest`, `sw.js`, dan ikon di `img/ikon-*.png`.
+  Kalau mengganti ikon, ganti keempat PNG sekaligus. Kalau pegawai masih melihat versi lama setelah update besar,
+  naikkan `VERSI` di `sw.js` (mis. `sdm-gln-v2`).
+- **Tombol "Beri masukan"**: isi `var UMPAN_BALIK = "https://forms.office.com/...";` di `data/layanan.js` dengan tautan
+  Microsoft Forms (batasi untuk akun @waskita.co.id). Kosongkan `""` untuk menyembunyikan tombol.
+- **Poster QR** (A4) untuk ditempel di kantor/proyek ada di OneDrive SDM GLN, folder "3. GLN Cerdas_Website". Tautannya bit.ly/sdmglnc8.

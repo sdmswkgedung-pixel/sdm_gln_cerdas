@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SDM GLN Cerdas">
+  <rect width="512" height="512" rx="96" fill="#12274a"/>
+  <rect x="0" y="392" width="512" height="120" fill="#f0a81c"/>
+  <rect x="0" y="392" width="512" height="120" rx="0" fill="#f0a81c"/>
+  <rect x="0" y="416" width="512" height="96" rx="96" fill="#12274a" opacity="0"/>
+  <text x="256" y="250" text-anchor="middle" font-family="Archivo, 'Arial Narrow', Arial, sans-serif" font-weight="800" font-size="176" fill="#ffffff" letter-spacing="-4">GLN</text>
+  <text x="256" y="340" text-anchor="middle" font-family="'IBM Plex Sans', Arial, sans-serif" font-weight="600" font-size="60" fill="#f0a81c" letter-spacing="10">SDM</text>
+  <text x="256" y="474" text-anchor="middle" font-family="Archivo, 'Arial Narrow', Arial, sans-serif" font-weight="800" font-size="62" fill="#3a2700">CERDAS</text>
+</svg>

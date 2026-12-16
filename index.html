@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SDM GLN Cerdas</title>
+<meta name="theme-color" content="#12274a">
+<meta name="description" content="Semua layanan SDM & Umum Divisi Gedung & Luar Negeri Waskita, dari satu halaman.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/ikon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -253,6 +258,11 @@ footer .wrap{padding-top:26px;padding-bottom:30px;display:flex;flex-wrap:wrap;ga
 footer h2{font-size:20px;color:var(--accent)}
 footer p{margin:4px 0 0;font-size:15px}
 footer .small{font-size:13px;opacity:.75;max-width:46ch}
+footer .aksi{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+footer .aksi[hidden]{display:none}
+.btn-foot{font:600 13.5px var(--f-body);color:var(--band-ink);background:transparent;border:1.5px solid rgba(238,242,248,.45);border-radius:999px;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-foot:hover{border-color:var(--accent);color:var(--accent)}
+.btn-foot[hidden]{display:none}
 
 /* Tema pastel per menu (4 Des 2026): 01 toska, 02 biru, 03 peach, 04 lavender */
 :root{--m-masuk:#9EDCD3;--m-bekerja:#A9C8F5;--m-berkembang:#FBC4A0;--m-info:#D2BDF2;--tint:20%}
@@ -473,6 +483,12 @@ footer .small{font-size:13px;opacity:.75;max-width:46ch}
     </div>
     <p class="small">Halaman ini dikelola Departemen SDM &amp; Umum Divisi GLN. Tidak ada data pribadi pegawai yang ditampilkan di sini.</p>
     <p class="small kunjungan" id="kunjungan" hidden></p>
+    <p class="small" id="diperbarui" hidden></p>
+    <div class="aksi" id="aksi" hidden>
+      <button type="button" class="btn-foot" id="pasang" hidden>Pasang di layar utama HP</button>
+      <a class="btn-foot" id="umpan" hidden target="_blank" rel="noopener">Beri masukan untuk halaman ini</a>
+    </div>
+    <p class="small" id="pasang-hint" hidden>Agar seperti aplikasi: buka di Chrome/Safari HP, lalu pilih menu browser → <b>Tambahkan ke layar utama</b>.</p>
   </div>
 </footer>
 
@@ -549,6 +565,29 @@ function tampilHitung(){
     if(f && k.total){ f.textContent = "Dikunjungi " + Number(k.total).toLocaleString("id-ID") + " kali sejak diluncurkan, " + Number(k.hariIni||0).toLocaleString("id-ID") + " kali hari ini."; f.hidden = false; }
   }).catch(function(){});
 }
+/* Tambahan: tanggal pembaruan (dari GitHub), pasang ke layar utama (PWA), tombol masukan. */
+function tambahan(){
+  var aksi = document.getElementById("aksi"), umpan = document.getElementById("umpan"), pasang = document.getElementById("pasang"), hint = document.getElementById("pasang-hint");
+  if(typeof UMPAN_BALIK === "string" && /^https:\/\//.test(UMPAN_BALIK)){ umpan.href = UMPAN_BALIK; umpan.hidden = false; aksi.hidden = false; }
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if("serviceWorker" in navigator && location.protocol === "https:"){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+  if(!standalone && /Android|iPhone|iPad/i.test(navigator.userAgent)) hint.hidden = false;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault(); hint.hidden = true; pasang.hidden = false; aksi.hidden = false;
+    pasang.onclick = function(){ pasang.hidden = true; e.prompt(); };
+  });
+  var el = document.getElementById("diperbarui");
+  if(el && location.hostname.indexOf("github.io") > -1 && window.fetch){
+    fetch("https://api.github.com/repos/sdmswkgedung-pixel/sdm_gln_cerdas/commits?per_page=1", { headers:{ Accept:"application/vnd.github+json" } })
+      .then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+        var t = d && d[0] && d[0].commit && d[0].commit.committer && d[0].commit.committer.date; if(!t) return;
+        el.textContent = "Isi halaman diperbarui terakhir " + new Date(t).toLocaleDateString("id-ID", { day:"numeric", month:"long", year:"numeric" }) + ".";
+        el.hidden = false;
+      }).catch(function(){});
+  }
+}
 if (typeof document !== "undefined") {
   render();
   if(hitungAktif()){
@@ -565,6 +604,7 @@ if (typeof document !== "undefined") {
     }, true);
   }
   document.getElementById("cari").addEventListener("input", function(e){ filter(e.target.value); });
+  tambahan();
   var viewer = document.getElementById("viewer"), vbody = document.getElementById("viewer-body");
   document.getElementById("stages").addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest("button[data-img],button[data-panel]") : null;
