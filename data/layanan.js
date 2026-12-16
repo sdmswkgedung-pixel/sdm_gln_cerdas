@@ -36,7 +36,7 @@ var STAGES = [
   { id:"masuk", n:"01", title:"Masuk", desc:"Untuk pegawai baru: fresh graduate/ODP dan personil proyek.",
     items:[
       { name:"Materi Onboarding Pegawai Baru", text:"Pengenalan Divisi GLN: struktur, hak dan kewajiban, cuti dan BPJS, fasilitas, aturan kerja, penilaian, dan administrasi WEST.", who:"Pegawai baru", status:"ok", lock:true, url:OD.onboarding },
-      { name:"Struktur Organisasi GLN", text:"Susunan pimpinan dan departemen di Divisi Gedung & Luar Negeri.", who:"Seluruh pegawai", status:"ok", url:"panel:struktur" }
+      { name:"Struktur Organisasi GLN", text:"Susunan pimpinan, departemen, dan Cabang Luar Negeri di Divisi Gedung & Luar Negeri.", who:"Seluruh pegawai", status:"ok", url:"panel:struktur" }
     ]},
   { id:"bekerja", n:"02", title:"Bekerja", desc:"Pengajuan dan administrasi sehari-hari.",
     items:[
