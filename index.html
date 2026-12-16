@@ -52,6 +52,10 @@ a{color:inherit}
 /* Pita kepala */
 .band{background:var(--band);color:var(--band-ink);border-bottom:6px solid var(--accent)}
 .band .wrap{padding-top:28px;padding-bottom:30px;display:flex;flex-direction:column;gap:22px}
+.band .atas{display:grid;grid-template-columns:1fr auto;gap:22px 36px;align-items:center}
+.band .atas>div{display:flex;flex-direction:column;gap:10px}
+.hero{width:min(340px,100%);height:auto;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);justify-self:end}
+@media (max-width:760px){.band .atas{grid-template-columns:1fr;gap:14px}.hero{width:min(240px,100%);justify-self:center}}
 .org{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1;margin:0;letter-spacing:-.01em}
 h1 span{color:var(--accent)}
@@ -76,7 +80,8 @@ h1 span{color:var(--accent)}
 
 /* Tahap */
 .stage{padding:26px 0 8px}
-.stage-head{display:flex;gap:14px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px;flex-wrap:wrap}
+.stage-head{display:flex;gap:14px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px;flex-wrap:wrap}
+.stage-head .ilus{width:52px;height:52px;flex:none;padding:7px;border-radius:10px;background:color-mix(in srgb,var(--mc) 35%,var(--surface))}
 .stage-head .n{font-family:var(--f-display);font-weight:800;font-size:15px;background:var(--accent);color:var(--accent-ink);padding:2px 8px;border-radius:3px;font-variant-numeric:tabular-nums}
 h2{font-family:var(--f-display);font-weight:800;font-size:26px;margin:0;line-height:1.15}
 .stage-head p{margin:0;color:var(--ink-soft);font-size:15px;flex:1 1 260px}
@@ -265,9 +270,14 @@ footer .small{font-size:13px;opacity:.75;max-width:46ch}
 
 <header class="band">
   <div class="wrap">
-    <div class="org">Departemen SDM &amp; Umum · Divisi Gedung &amp; Luar Negeri · PT Waskita Karya (Persero) Tbk</div>
-    <h1>SDM GLN <span>Cerdas</span></h1>
-    <p class="tagline">Kerja cerdas berawal dari kita. Semua layanan SDM &amp; Umum Divisi GLN, dari satu halaman.</p>
+    <div class="atas">
+      <div>
+        <div class="org">Departemen SDM &amp; Umum · Divisi Gedung &amp; Luar Negeri · PT Waskita Karya (Persero) Tbk</div>
+        <h1>SDM GLN <span>Cerdas</span></h1>
+        <p class="tagline">Kerja cerdas berawal dari kita. Semua layanan SDM &amp; Umum Divisi GLN, dari satu halaman.</p>
+      </div>
+      <img class="hero" src="img/hero.svg" width="420" height="260" alt="">
+    </div>
     <nav aria-label="Menu utama">
       <ol class="rail">
         <li><a href="#masuk"><span class="n">01</span><span class="t">Masuk</span><span class="d">Pegawai baru</span></a></li>
@@ -449,7 +459,7 @@ function cardHtml(it){
 function render(){
   var html = STAGES.map(function(s){
     return '<section class="stage" id="'+s.id+'" aria-labelledby="h-'+s.id+'">'+
-      '<div class="stage-head">'+(s.n?'<span class="n">'+s.n+'</span>':'')+'<h2 id="h-'+s.id+'">'+esc(s.title)+'</h2><p>'+esc(s.desc)+'</p></div>'+
+      '<div class="stage-head"><img class="ilus" src="img/'+s.id+'.svg" width="52" height="52" alt="">'+(s.n?'<span class="n">'+s.n+'</span>':'')+'<h2 id="h-'+s.id+'">'+esc(s.title)+'</h2><p>'+esc(s.desc)+'</p></div>'+
       '<div class="cards">'+s.items.map(cardHtml).join("")+'</div></section>';
   }).join("");
   document.getElementById("stages").innerHTML = html;
