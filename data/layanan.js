@@ -28,7 +28,7 @@ var OD = {
    cara pasang ada di tools/hitung-klik.gs. Kosongkan ("") untuk mematikan. */
 /* Tautan formulir masukan pegawai (Microsoft Forms, khusus akun @waskita.co.id).
    Kosongkan ("") untuk menyembunyikan tombol "Beri masukan" di kaki halaman. */
-var UMPAN_BALIK = "";
+var UMPAN_BALIK = "https://forms.cloud.microsoft/r/ZT98JYYVN4";
 
 var HITUNG = "https://script.google.com/macros/s/AKfycbwMsFcBvhxFsrz_2TcP5Jyx-qPcUKyOmm7t13X7Hr1IplBrwHhgr6XToOuqwncooC7S/exec";
 
