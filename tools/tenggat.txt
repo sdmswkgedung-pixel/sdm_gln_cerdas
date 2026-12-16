@@ -1,0 +1,6 @@
+# Tanggal yang tertulis di website. Satu baris per tanggal:
+#   YYYY-MM-DD | apa | di mana teksnya (file dan kartu/panel)
+# Script tools/cek-link.js memberi peringatan kalau tanggal sudah lewat atau tinggal <= 30 hari.
+# Setelah teks di website diganti, perbarui baris di sini juga.
+2026-12-15 | Batas akhir Penilaian AKHLAK 2026 | index.html panel Kalender + Tanya SDM; data/layanan.js kartu Kalender SDM
+2026-12-04 | Batas MSDM klaim kacamata 2026 (contoh tahun lalu, ganti bila surat 2027 terbit) | index.html panel Kalender + Tanya SDM; PDF OneDrive kacamata hal. 3

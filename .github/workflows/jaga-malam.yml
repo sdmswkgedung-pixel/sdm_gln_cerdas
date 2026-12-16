@@ -1,0 +1,36 @@
+name: Jaga malam (cek link & tanggal)
+
+on:
+  schedule:
+    - cron: "17 1 1 * *"   # tiap tanggal 1, 08:17 WIB
+  workflow_dispatch:        # bisa dijalankan manual: tab Actions → Run workflow
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Cek link dan tanggal
+        id: cek
+        run: node tools/cek-link.js
+        continue-on-error: true
+      - name: Buka issue kalau ada yang perlu dibenahi
+        if: steps.cek.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('laporan-jaga-malam.md', 'utf8');
+            const title = 'Jaga malam ' + new Date().toISOString().slice(0,7) + ': ada link mati atau tanggal lewat';
+            await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body:
+              body + '\n\nDibuat otomatis oleh workflow Jaga malam. Perbaiki lewat Claude Code atau edit data/layanan.js, lalu tutup issue ini.' });
+      - name: Gagalkan run supaya terlihat merah
+        if: steps.cek.outcome == 'failure'
+        run: exit 1
