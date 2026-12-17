@@ -66,7 +66,7 @@ var STAGES = [
       { name:"Lapangan GLN Cerdas", text:"PW, Pedoman Tugas & Tanggung Jawab, dan materi untuk personil lapangan.", who:"Personil proyek", status:"ok", url:"https://linktr.ee/sdmdgcerdas" },
       { name:"Legal GLN Cerdas", text:"PW Kontrak & Klaim, regulasi jasa konstruksi, materi kontrak dan klaim.", who:"Personil proyek & kantor divisi", status:"ok", url:"https://linktr.ee/glncerdas" },
       { name:"Alur dan Ketentuan Reimbursement Kacamata & Alat Bantu Dengar", text:"Langkah pengajuan, berkas wajib menurut SE 67/2025, plafon per Plan jabatan (SK 136/2026), batas waktu, dan ketentuan PT/PTT. 4 halaman, diperbarui Desember 2026.", who:"Seluruh pegawai", status:"ok", lock:true, url:OD.kacamata },
-      { name:"Peta Pegawai Proyek GLN", text:"Peta sebaran pegawai proyek GLN per provinsi, jumlah pegawai Kantor Divisi, dan daftar nama proyek. Tanpa nama pegawai.", who:"Seluruh pegawai", status:"ok", links:[
+      { name:"Peta Pegawai Proyek GLN", text:"Peta sebaran pegawai proyek GLN per provinsi, jumlah pegawai Kantor Divisi, dan daftar nama proyek. Tanpa nama pegawai. Peta terbuka di tab baru; tutup tab tersebut untuk kembali ke halaman ini.", who:"Seluruh pegawai", status:"ok", links:[
           { label:"Peta & Daftar Proyek per Provinsi", url:OD.petaProvinsi, lock:true } ] }
     ]}
 ];
