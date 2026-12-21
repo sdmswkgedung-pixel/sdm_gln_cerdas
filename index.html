@@ -640,6 +640,13 @@ function render(){
       '<div class="cards">'+s.items.map(cardHtml).join("")+'</div></section>';
   }).join("");
   document.getElementById("stages").innerHTML = html;
+  /* Kata kunci pencarian ikut membaca isi panel alur (mis. "tol", "DAMRI", "kuitansi"). */
+  document.querySelectorAll("#stages button[data-panel]").forEach(function(b){
+    var t = document.getElementById("tpl-" + b.getAttribute("data-panel")), c = b.closest(".card");
+    if(!t || !c) return;
+    var teks = (t.content ? t.content.textContent : t.textContent).replace(/\s+/g," ").toLowerCase();
+    c.setAttribute("data-q", c.getAttribute("data-q") + " " + teks);
+  });
 }
 function filter(q){
   q = q.trim().toLowerCase();
