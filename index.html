@@ -403,43 +403,45 @@ footer .aksi[hidden]{display:none}
 </template>
 <template id="tpl-taksi">
   <div class="tanya">
-    <p class="org-note"><b>Berlaku untuk</b> taksi atau ojek online, TransJakarta (busway), kereta bandara, bus bandara, dan DAMRI untuk keperluan dinas. Form diisi <b>satu kali per perjalanan satu arah</b>. SDM menarik data setiap Senin dan Selasa, pencairan sekitar 7 hari kerja setelah diajukan.</p>
+    <p class="org-note"><b>Berlaku untuk</b> taksi atau ojek online, TransJakarta (busway), kereta bandara, Commuter Line, bus bandara, dan DAMRI untuk keperluan dinas. Form diisi <b>satu kali per perjalanan satu arah</b>, paling lambat <b>30 hari</b> sejak tanggal perjalanan. Pengajuan diproses per kwitansi; pencairan sekitar 7 hari kerja setelah diajukan ke Keuangan.</p>
     <div class="alur">
       <section>
         <h3>Tahap 1: dilakukan pegawai</h3>
         <ol>
-          <li><b>Pesan kendaraan lewat aplikasi.</b> Wajib lewat aplikasi, termasuk saat naik langsung di tempat, supaya e-receipt yang lengkap selalu terbit.</li>
+          <li><b>Pesan kendaraan lewat aplikasi.</b> Wajib lewat aplikasi, termasuk saat naik langsung di tempat, supaya e-receipt yang lengkap terbit.</li>
           <li><b>Sampai tujuan.</b> Turun dari taksi online atau moda lainnya.</li>
-          <li><b>Langsung isi form dan unggah bukti</b> lewat tombol <kbd>Isi PTJ Taksi Online</kbd> pada kartu ini. Satu form per perjalanan satu arah, bukan digabung pulang-pergi. Perjalanan pergi dan pulang diisi terpisah, masing-masing dengan buktinya sendiri. Nominal yang diisi <b>harus sama</b> dengan nominal di bukti, dan dientri <b>paling lambat 1 bulan</b> sejak tanggal penggunaan.</li>
+          <li><b>Langsung isi form dan unggah bukti</b> lewat tombol <kbd>Isi PTJ Taksi Online</kbd> pada kartu ini. Satu form per perjalanan satu arah; pergi dan pulang diisi terpisah dengan buktinya masing-masing. Satu e-receipt hanya untuk satu pengisian. Nominal yang diisi <b>harus sama</b> dengan nominal di bukti, tanpa tip atau biaya tambahan. Batas pengisian <b>30 hari</b> sejak tanggal perjalanan; lewat dari itu ditolak.</li>
         </ol>
       </section>
       <section>
         <h3>Ketentuan bukti</h3>
         <ol>
-          <li><b>Taksi atau ojek online:</b> wajib dipesan lewat aplikasi. E-receipt harus memuat lima hal: ID pesanan, nama pengguna, tanggal penggunaan, titik naik dan titik turun, serta rincian pembayaran.</li>
-          <li><b>Moda lainnya</b> (DAMRI, bus bandara, kereta bandara, TransJakarta): cukup bukti bayar, struk, atau karcis.</li>
-          <li><b>Tol dan parkir:</b> diajukan bersama e-receipt dari operator.</li>
-          <li><b>Masa berlaku bukti:</b> maksimal 1 bulan sejak tanggal penggunaan. Contoh: perjalanan 9 Oktober paling lambat dientri 9 November; tanggal 10 November sudah tidak berlaku.</li>
+          <li><b>Taksi atau ojek online</b> (Gojek, Grab, Maxim, Blue Bird, dan sejenisnya): wajib e-receipt dari operator yang memuat rute, jarak, nominal, dan ID transaksi.</li>
+          <li><b>Moda lainnya</b> (bus bandara atau DAMRI, kereta bandara, Commuter Line, TransJakarta): cukup bukti pembayaran dan tiket moda tersebut. Bukti QRIS DAMRI dan tiket Commuter Line diterima.</li>
+          <li><b>Format file:</b> JPG atau PNG berupa tangkapan layar e-receipt yang utuh. ID transaksi, tanggal, jam, rute, dan rincian biaya harus terlihat. Jika e-receipt diterima sebagai PDF atau email, buka lalu tangkap layarnya.</li>
+          <li><b>Tol dan parkir:</b> diajukan bersama e-receipt operator dan karcis atau bukti resmi. Jika karcis tidak keluar, bukti penggantinya adalah kwitansi yang ditandatangani Kepala Departemen yang bersangkutan, disertai e-receipt yang sesuai.</li>
+          <li><b>Tip, extra fee, dan biaya tambahan</b> tidak diganti dan dikurangkan dari nominal, kecuali biaya tambahan yang didukung bukti tol atau parkir resmi atau kwitansi pengganti di atas. Struk BBM tidak diajukan.</li>
+          <li><b>Hanya perjalanan dinas.</b> Perjalanan rumah ke kantor rutin atau keperluan pribadi ditolak.</li>
         </ol>
-        <p class="pakai"><b>Tidak diterima:</b> tangkapan peta saja, bukti QRIS atau transfer saja, tulisan tangan, bukti yang sama dipakai untuk perjalanan lain, bukti yang sudah pernah dibayarkan, atau bukti yang masa berlakunya sudah habis.</p>
+        <p class="pakai"><b>Tidak diterima:</b> tangkapan riwayat perjalanan, rangkuman atau rincian pembayaran (GoPay, OVO), tangkapan peta, bukti QRIS atau transfer biasa, tulisan tangan, bukti yang sudah dipakai untuk pengisian lain (ID transaksi sama), serta pengajuan lewat 30 hari.</p>
       </section>
       <section>
-        <h3>Tahap 2: diproses SDM setiap minggu</h3>
+        <h3>Tahap 2: diproses SDM per kwitansi</h3>
         <ol>
-          <li><b>SDM menarik data</b> setiap Senin dan Selasa untuk periode berjalan (batas data hari Jumat).</li>
-          <li><b>Cek bukti dan duplikat:</b> jenis bukti, nominal, ID transaksi, dan duplikat.</li>
-          <li><b>Tentukan status dan beri tahu pegawai.</b> Lolos berarti diajukan. Ditolak berarti diberi status TOLAK, alasannya dicatat, dan email penolakan dikirim ke pegawai yang bersangkutan.</li>
-          <li><b>Diajukan ke Keuangan.</b> Hanya pengajuan yang lolos, tanpa melihat batas nominal, dan tidak ditunda ke periode berikutnya.</li>
-          <li><b>Pencairan dana</b> maksimal sekitar 7 hari kerja setelah diajukan, menyesuaikan ketersediaan dana.</li>
+          <li><b>SDM menarik data</b> ketika total pengajuan sah yang belum diajukan mencapai minimal Rp5.000.000. Satu kwitansi di bawah Rp10.000.000; selebihnya masuk kwitansi berikutnya.</li>
+          <li><b>Cek bukti dan duplikat:</b> jenis bukti, kesamaan nominal dengan bukti, ID transaksi, dan duplikat.</li>
+          <li><b>Tentukan status dan beri tahu pegawai.</b> Yang lolos diajukan. Yang ditolak diberi alasan; email penolakan dikirim terpisah ke pegawai yang bersangkutan dan departemennya, dilampiri bukti dan alasannya. Pelanggaran pertama diterima dengan peringatan; pelanggaran yang sama berulang dipotong atau ditolak.</li>
+          <li><b>Diajukan ke Keuangan.</b> Hanya pengajuan yang lolos, per kwitansi di bawah Rp10.000.000.</li>
+          <li><b>Pencairan dana</b> maksimal sekitar 7 hari kerja setelah diajukan ke Keuangan, menyesuaikan ketersediaan dana.</li>
         </ol>
       </section>
       <section>
         <h3>Tahap 3: perbaikan jika ditolak</h3>
-        <p>Isi form baru dengan bukti yang benar <b>paling lambat 14 hari (2 minggu)</b> sejak email penolakan. Jika tidak diperbaiki dalam batas itu, pengajuan tidak diproses lagi.</p>
-        <p class="pakai"><b>Catatan:</b> kalau form baru diisi setelah SDM menarik data (lewat Senin/Selasa), pengajuan otomatis masuk ke batch minggu berikutnya. Tidak perlu isi ulang atau lapor terpisah.</p>
+        <p>Isi form baru dengan bukti yang benar <b>paling lambat 14 hari (2 minggu)</b> sejak email penolakan. Pengajuan perbaikan masuk kwitansi berikutnya. Jika tidak diperbaiki dalam batas itu, pengajuan tidak diproses lagi.</p>
+        <p class="pakai"><b>Catatan:</b> form yang diisi setelah SDM menarik data otomatis masuk kwitansi berikutnya. Tidak perlu isi ulang atau lapor terpisah.</p>
       </section>
     </div>
-    <p class="tanya-kontak"><b>Ada pertanyaan?</b> Hubungi SDMU GLN.</p>
+    <p class="tanya-kontak"><b>Dasar:</b> Alur &amp; Ketentuan PTJ Taksi Online, revisi 20 Desember 2026. <b>Ada pertanyaan?</b> Hubungi SDMU GLN.</p>
   </div>
 </template>
 <template id="tpl-jamuan">
