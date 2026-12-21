@@ -170,6 +170,7 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
 .cek-aksi{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
 .cek-hitung{font-size:14px;color:var(--ink-soft)}
 .cek-lanjut[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;text-decoration:underline;cursor:pointer}
 .ub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:4px;font-size:14px;color:var(--ink)}
 .ub span{margin-right:4px}
 .ub button{font:inherit;font-weight:600;padding:7px 14px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
@@ -407,8 +408,8 @@ footer .aksi[hidden]{display:none}
       <div><dt>Di mana saya bisa membaca PKB 2025–2027, Kebijakan Waskita, dan Pedoman Tugas &amp; Tanggung Jawab?</dt><dd>Semua ada di <a href="https://linktr.ee/hcm.buildingdiv" target="_blank" rel="noopener">Kebijakan &amp; Pedoman GLN Cerdas</a>.</dd></div>
       <div><dt>Bagaimana cara mengisi Self Report AKHLAK dan KPI Individu?</dt><dd>Panduannya ada di <a href="https://linktr.ee/hcm.buildingdiv" target="_blank" rel="noopener">Kebijakan &amp; Pedoman GLN Cerdas</a>. Penilaian AKHLAK ditutup tiap tahun sekitar 15 Desember (2026: 15 Desember; tanggal 2027 menunggu pengumuman MSDM).</dd></div>
       <div><dt>Bagaimana cara klaim kacamata atau alat bantu dengar?</dt><dd>Buka kartu “Alur dan Ketentuan Reimbursement Kacamata &amp; Alat Bantu Dengar” di Pusat Informasi. Batas akhir ditetapkan tiap tahun lewat surat MSDM, biasanya awal Desember; berkas fisik ke SDMU GLN sekitar 1 minggu sebelumnya. Tahun 2026: 4 Desember (berkas ke SDMU 27 November). Pengajuan yang terlambat diproses tahun berikutnya dan memakai jatah tahun itu.</dd></div>
-      <div><dt>Bagaimana mempertanggungjawabkan biaya taksi online atau moda lainnya?</dt><dd>Isi <a href="https://tinyurl.com/ptjtaksionline8glnc" target="_blank" rel="noopener">PTJ Taksi Online &amp; Moda Lainnya</a>.</dd></div>
-      <div><dt>Bagaimana mengajukan penggantian biaya jamuan?</dt><dd>Isi <a href="https://tinyurl.com/reimbursmentglnc8" target="_blank" rel="noopener">Reimbursement PTJ Jamuan</a>.</dd></div>
+      <div><dt>Bagaimana mempertanggungjawabkan biaya taksi online atau moda lainnya?</dt><dd>Cek dulu buktinya, lalu isi <button type="button" class="lnk" data-panel="taksicek" data-title="Cek dulu sebelum isi PTJ Taksi Online">PTJ Taksi Online &amp; Moda Lainnya</button>.</dd></div>
+      <div><dt>Bagaimana mengajukan penggantian biaya jamuan?</dt><dd>Cek dulu berkasnya, lalu isi <button type="button" class="lnk" data-panel="jamuancek" data-title="Cek dulu sebelum isi Reimbursement PTJ Jamuan">Reimbursement PTJ Jamuan</button>.</dd></div>
       <div><dt>Saya baru diantar kendaraan operasional kantor. Apa yang harus diisi?</dt><dd>Isi <a href="https://bit.ly/glncerdas" target="_blank" rel="noopener">Penggunaan Kendaraan Operasional Kantor</a>.</dd></div>
       <div><dt>Saya lupa password SAP.</dt><dd>Buka “Reset Password SAP” di <a href="https://linktr.ee/gedungcerdas" target="_blank" rel="noopener">SAP GLN Cerdas</a>.</dd></div>
       <div><dt>Saya lupa password email @waskita.co.id.</dt><dd>Buka “Reset Password Email” di <a href="https://linktr.ee/sdm.gedung" target="_blank" rel="noopener">WeLearn GLN Cerdas</a>.</dd></div>
@@ -435,6 +436,24 @@ footer .aksi[hidden]{display:none}
       </div>
     </div>
     <p class="tanya-kontak"><b>Ragu soal bukti?</b> Buka tombol <kbd>Alur PTJ Taksi Online</kbd> pada kartu, atau hubungi SDMU GLN.</p>
+  </div>
+</template>
+<template id="tpl-jamuancek">
+  <div class="tanya">
+    <p class="org-note"><b>Sebelum mengisi form,</b> cek enam hal ini. Semuanya diambil dari Alur Reimbursement PTJ Jamuan; berkas yang tidak memenuhi bisa ditolak. Tombol isi form aktif setelah semua dicentang.</p>
+    <div class="cek" data-cek="jamuan">
+      <label><input type="checkbox"> <span><b>Struk sudah lunas</b>, bukan bill atau "NOT PAID". Nama hari sesuai tanggal, dan total sama dengan jumlah rinciannya.</span></label>
+      <label><input type="checkbox"> <span><b>Di atas Rp5 juta dibayar non-tunai</b> dengan bukti bayar (slip EDC, QRIS, atau transfer) dan tidak dipecah menjadi beberapa struk. Bon atau nota tulisan tangan juga disertai bukti bayar.</span></label>
+      <label><input type="checkbox"> <span><b>Ikhtisar total di bawah Rp10 juta</b> dan ditandatangani salah satu pegawai yang tercantum di Ikhtisar, bukan Kepala Departemen.</span></label>
+      <label><input type="checkbox"> <span><b>Kuitansi ditandatangani Kepala Departemen</b>, dan nama di kuitansi sama dengan penandatangan Ikhtisar.</span></label>
+      <label><input type="checkbox"> <span><b>Kuitansi, Ikhtisar, dan bukti sudah digabung menjadi 1 PDF</b>, belum lewat 7 hari sejak tanggal kuitansi, dan belum pernah diajukan. Nominal saya tulis angka saja (contoh: 1250000).</span></label>
+      <label><input type="checkbox"> <span><b>Bukti asli siap diserahkan ke SDMU</b> pada hari yang sama dengan unggah.</span></label>
+      <div class="cek-aksi">
+        <span class="cek-hitung" aria-live="polite">0 dari 6 dicentang</span>
+        <a class="btn cek-lanjut" href="https://tinyurl.com/reimbursmentglnc8" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Lanjut isi Reimbursement PTJ</a>
+      </div>
+    </div>
+    <p class="tanya-kontak"><b>Ragu soal berkas?</b> Buka tombol <kbd>Alur Reimbursement PTJ</kbd> pada kartu, atau hubungi SDMU GLN.</p>
   </div>
 </template>
 <template id="tpl-taksi">
@@ -843,19 +862,25 @@ if (typeof document !== "undefined") {
   tampilkan();
   tambahan();
   var viewer = document.getElementById("viewer"), vbody = document.getElementById("viewer-body");
+  /* Panel daftar cek tidak diberi bilah umpan balik. */
+  function bukaPanel(id, title){
+    vbody.innerHTML = document.getElementById("tpl-" + id).innerHTML;
+    if(!/cek$/.test(id)) umpanPanel(vbody, id);
+    pasangCek(vbody);
+    document.querySelector(".viewer-hint").hidden = true; document.getElementById("viewer-note").hidden = true; vbody.scrollTop = 0;
+    document.getElementById("viewer-title").textContent = title;
+    if(!viewer.open){ if(viewer.showModal) viewer.showModal(); else viewer.setAttribute("open",""); }
+  }
+  /* Tombol panel di dalam panel (mis. Tanya SDM -> daftar cek). */
+  vbody.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-panel]") : null; if(!b) return;
+    bukaPanel(b.getAttribute("data-panel"), b.getAttribute("data-title"));
+  });
   document.getElementById("stages").addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest("button[data-img],button[data-panel]") : null;
     if(!b) return;
-    var hint = document.querySelector(".viewer-hint"), vnote0 = document.getElementById("viewer-note");
-    if(b.hasAttribute("data-panel")){
-      vbody.innerHTML = document.getElementById("tpl-" + b.getAttribute("data-panel")).innerHTML;
-      if(b.getAttribute("data-panel") !== "taksicek") umpanPanel(vbody, b.getAttribute("data-panel"));
-      pasangCek(vbody);
-      hint.hidden = true; vnote0.hidden = true; vbody.scrollTop = 0;
-      document.getElementById("viewer-title").textContent = b.getAttribute("data-title");
-      if(viewer.showModal) viewer.showModal(); else viewer.setAttribute("open","");
-      return;
-    }
+    var hint = document.querySelector(".viewer-hint");
+    if(b.hasAttribute("data-panel")){ bukaPanel(b.getAttribute("data-panel"), b.getAttribute("data-title")); return; }
     hint.hidden = false;
     var files = b.getAttribute("data-img").split("|"), title = b.getAttribute("data-title");
     vbody.innerHTML = files.map(function(f,i){
