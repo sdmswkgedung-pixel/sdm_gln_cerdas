@@ -127,6 +127,13 @@ h2{font-family:var(--f-display);font-weight:800;font-size:26px;margin:0;line-hei
 .btn:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 :root[data-theme="dark"] .btn{border-color:var(--line)}
 .empty{display:none;padding:18px;border:1px dashed var(--line);border-radius:4px;color:var(--ink-soft)}
+.petunjuk{margin:22px 0 0;padding:16px 18px;border:1px dashed var(--line);border-radius:4px;color:var(--ink-soft);font-size:15px}
+.petunjuk[hidden]{display:none}
+.rail a.aktif{background:color-mix(in srgb,var(--mc) 58%,transparent);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+.kembali{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.kembali:hover{border-color:var(--ink-soft)}
+.stage-head .kembali{margin-left:auto}
+.kembali-bawah{margin:18px 0 6px}
 
 /* Penampil gambar */
 button.btn{font-family:inherit;cursor:pointer}
@@ -343,6 +350,7 @@ footer .aksi[hidden]{display:none}
 
   <div id="stages"></div>
   <p class="empty" id="kosong">Tidak ada layanan yang cocok. Coba kata lain, atau tanyakan ke sdm.gln@waskita.co.id.</p>
+  <p class="petunjuk" id="petunjuk">Pilih salah satu menu di atas untuk melihat layanannya, atau ketik kata kunci di kolom cari.</p>
 
   <section class="team" aria-labelledby="tim">
     <div class="stage-head"><h2 id="tim">Bagian di Departemen SDM &amp; Umum</h2></div>
@@ -643,8 +651,8 @@ function cardHtml(it){
 function render(){
   var html = STAGES.map(function(s){
     return '<section class="stage" id="'+s.id+'" aria-labelledby="h-'+s.id+'">'+
-      '<div class="stage-head"><img class="ilus" src="img/'+s.id+'.svg" width="52" height="52" alt="">'+(s.n?'<span class="n">'+s.n+'</span>':'')+'<h2 id="h-'+s.id+'">'+esc(s.title)+'</h2><p>'+esc(s.desc)+'</p></div>'+
-      '<div class="cards">'+s.items.map(cardHtml).join("")+'</div>'+(s.note ? '<p class="note">'+s.note+'</p>' : '')+'</section>';
+      '<div class="stage-head"><img class="ilus" src="img/'+s.id+'.svg" width="52" height="52" alt="">'+(s.n?'<span class="n">'+s.n+'</span>':'')+'<h2 id="h-'+s.id+'">'+esc(s.title)+'</h2><p>'+esc(s.desc)+'</p><button type="button" class="kembali" data-kembali>&#8592; Menu utama</button></div>'+
+      '<div class="cards">'+s.items.map(cardHtml).join("")+'</div>'+(s.note ? '<p class="note">'+s.note+'</p>' : '')+'<div class="kembali-bawah"><button type="button" class="kembali" data-kembali>&#8592; Kembali ke menu utama</button></div></section>';
   }).join("");
   document.getElementById("stages").innerHTML = html;
   /* Kata kunci pencarian ikut membaca isi panel alur (mis. "tol", "DAMRI", "kuitansi"). */
@@ -655,9 +663,15 @@ function render(){
     c.setAttribute("data-q", c.getAttribute("data-q") + " " + teks);
   });
 }
-function filter(q){
-  q = q.trim().toLowerCase();
-  var any = false;
+/* Tampilan: halaman awal hanya header, empat menu, dan kolom cari.
+   Klik menu membuka satu bagian (alamat #masuk, #bekerja, ...). Mengetik di kolom cari
+   membuka semua bagian dan menyaring kartu; kosongkan untuk kembali. */
+var IDS = STAGES.map(function(s){ return s.id; });
+function tampilkan(){
+  var q = document.getElementById("cari").value.trim().toLowerCase();
+  var id = location.hash.replace(/^#/, "");
+  var aktif = IDS.indexOf(id) > -1 ? id : "";
+  var any = false, petunjuk = document.getElementById("petunjuk");
   document.querySelectorAll(".stage").forEach(function(sec){
     var shown = 0;
     sec.querySelectorAll(".card").forEach(function(c){
@@ -665,10 +679,23 @@ function filter(q){
       c.style.display = hit ? "" : "none";
       if(hit) shown++;
     });
-    sec.style.display = shown ? "" : "none";
-    if(shown) any = true;
+    var tampil = q ? shown > 0 : sec.id === aktif;
+    sec.style.display = tampil ? "" : "none";
+    sec.querySelectorAll(".kembali").forEach(function(b){ b.style.display = q ? "none" : ""; });
+    if(tampil) any = true;
   });
-  document.getElementById("kosong").style.display = any ? "none" : "block";
+  document.getElementById("kosong").style.display = (q && !any) ? "block" : "none";
+  if(petunjuk) petunjuk.hidden = !!(q || aktif);
+  document.querySelectorAll(".rail a").forEach(function(a){
+    a.classList.toggle("aktif", !q && a.getAttribute("href") === "#" + aktif);
+    a.setAttribute("aria-current", (!q && a.getAttribute("href") === "#" + aktif) ? "page" : "false");
+  });
+}
+function filter(q){ document.getElementById("cari").value = q; tampilkan(); }
+function keMenuUtama(){
+  if(history.pushState) history.pushState("", "", location.pathname + location.search); else location.hash = "";
+  tampilkan();
+  var r = document.querySelector(".rail"); if(r && r.scrollIntoView) r.scrollIntoView({ block:"start", behavior:"smooth" });
 }
 /* Penghitung klik & kunjungan (Google Apps Script, lihat tools/hitung-klik.gs).
    Tidak aktif bila HITUNG kosong. Hanya kode kartu dan tanggal yang dikirim.
@@ -755,7 +782,21 @@ if (typeof document !== "undefined") {
       }
     }, true);
   }
-  document.getElementById("cari").addEventListener("input", function(e){ filter(e.target.value); });
+  document.getElementById("cari").addEventListener("input", function(){ tampilkan(); });
+  window.addEventListener("hashchange", function(){
+    tampilkan();
+    var sec = document.getElementById(location.hash.replace(/^#/, ""));
+    if(sec && sec.classList.contains("stage") && sec.scrollIntoView) sec.scrollIntoView({ block:"start", behavior:"smooth" });
+  });
+  document.querySelector(".rail").addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest("a[href^='#']") : null; if(!a) return;
+    if(a.getAttribute("href") === location.hash){ e.preventDefault(); window.dispatchEvent(new Event("hashchange")); }
+  });
+  document.getElementById("stages").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-kembali]") : null; if(!b) return;
+    keMenuUtama();
+  });
+  tampilkan();
   tambahan();
   var viewer = document.getElementById("viewer"), vbody = document.getElementById("viewer-body");
   document.getElementById("stages").addEventListener("click", function(e){
