@@ -170,6 +170,14 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
 .cek-aksi{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
 .cek-hitung{font-size:14px;color:var(--ink-soft)}
 .cek-lanjut[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.batas{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;background:var(--surface);padding:12px 14px;margin:0 0 16px;font-size:15px}
+.batas label{display:block;font-weight:700;margin:0 0 6px}
+.batas input[type=date]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:inherit;min-height:40px}
+.batas-hasil{margin:10px 0 0;line-height:1.5}
+.batas-hasil[hidden],.batas-aksi[hidden]{display:none}
+.batas-hasil .lewat{color:#b42318;font-weight:700}
+.batas-aksi{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.batas-aksi .btn{cursor:pointer;font-family:inherit}
 .lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;text-decoration:underline;cursor:pointer}
 .ub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:4px;font-size:14px;color:var(--ink)}
 .ub span{margin-right:4px}
@@ -424,6 +432,7 @@ footer .aksi[hidden]{display:none}
 <template id="tpl-taksicek">
   <div class="tanya">
     <p class="org-note"><b>Sebelum mengisi form,</b> cek lima hal ini. Tiga kesalahan saja (bukti dipakai ulang, tangkapan riwayat perjalanan, e-receipt tidak lengkap) menyebabkan 60 dari 76 penolakan sejak Juli 2026. Tombol isi form aktif setelah semua dicentang.</p>
+    <div class="batas" data-batas="taksi"></div>
     <div class="cek" data-cek="taksi">
       <label><input type="checkbox"> <span><b>Perjalanan dinas, satu arah,</b> dan belum lewat <b>30 hari</b> sejak tanggal perjalanan.</span></label>
       <label><input type="checkbox"> <span><b>Buktinya e-receipt dari operator</b>, bukan tangkapan riwayat perjalanan, rangkuman, atau rincian GoPay/OVO. Untuk DAMRI, kereta bandara, Commuter Line, dan TransJakarta: bukti bayar dan tiket.</span></label>
@@ -441,6 +450,7 @@ footer .aksi[hidden]{display:none}
 <template id="tpl-jamuancek">
   <div class="tanya">
     <p class="org-note"><b>Sebelum mengisi form,</b> cek enam hal ini. Semuanya diambil dari Alur Reimbursement PTJ Jamuan; berkas yang tidak memenuhi bisa ditolak. Tombol isi form aktif setelah semua dicentang.</p>
+    <div class="batas" data-batas="jamuan"></div>
     <div class="cek" data-cek="jamuan">
       <label><input type="checkbox"> <span><b>Struk sudah lunas</b>, bukan bill atau "NOT PAID". Nama hari sesuai tanggal, dan total sama dengan jumlah rinciannya.</span></label>
       <label><input type="checkbox"> <span><b>Di atas Rp5 juta dibayar non-tunai</b> dengan bukti bayar (slip EDC, QRIS, atau transfer) dan tidak dipecah menjadi beberapa struk. Bon atau nota tulisan tangan juga disertai bukti bayar.</span></label>
@@ -459,6 +469,7 @@ footer .aksi[hidden]{display:none}
 <template id="tpl-taksi">
   <div class="tanya">
     <p class="org-note"><b>Berlaku untuk</b> taksi atau ojek online, TransJakarta (busway), kereta bandara, Commuter Line, bus bandara, dan DAMRI untuk keperluan dinas. Form diisi <b>satu kali per perjalanan satu arah</b>, paling lambat <b>30 hari</b> sejak tanggal perjalanan. Pengajuan diproses per kwitansi; pencairan sekitar 7 hari kerja setelah diajukan ke Keuangan.</p>
+    <div class="batas" data-batas="taksi"></div>
     <div class="alur">
       <section>
         <h3>Tahap 1: dilakukan pegawai</h3>
@@ -511,6 +522,7 @@ footer .aksi[hidden]{display:none}
 <template id="tpl-jamuan">
   <div class="tanya">
     <p class="org-note"><b>Berlaku untuk</b> penggantian biaya jamuan dan pengeluaran sejenis (bon, struk, nota, kuitansi konsumsi). Bukti taksi online dan moda lainnya <b>tidak</b> lewat alur ini. Ringkasnya: <b>1 PDF</b> gabungan, <b>1 Ikhtisar</b> dapat memuat beberapa pegawai dengan total di bawah Rp10 juta, diajukan <b>paling lambat 7 hari</b> sejak tanggal kuitansi, pencairan sekitar <b>7 hari kerja</b> setelah diajukan.</p>
+    <div class="batas" data-batas="jamuan"></div>
     <div class="alur">
       <section>
         <h3>Tahap 1: dilakukan pegawai atau departemen</h3>
@@ -810,6 +822,59 @@ function pasangCek(wadah){
     cek();
   });
 }
+/* Kalkulator batas waktu: tanggal + N hari kalender (contoh di alur taksi: 9 Oktober -> 8 November).
+   Hasil bisa disimpan ke kalender (.ics) dengan pengingat 2 hari sebelumnya pukul 09.00. */
+var BATAS = {
+  taksi:  { hari:30, dari:"tanggal perjalanan", nama:"PTJ Taksi Online & Moda Lainnya" },
+  jamuan: { hari:7,  dari:"tanggal kuitansi",   nama:"Reimbursement PTJ Jamuan" }
+};
+var BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+var HARI = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+function tglId(d){ return HARI[d.getUTCDay()] + ", " + d.getUTCDate() + " " + BULAN[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+function tglKode(d){ return d.toISOString().slice(0,10).replace(/-/g,""); }
+function pasangBatas(wadah){
+  wadah.querySelectorAll("[data-batas]").forEach(function(box, i){
+    var jenis = box.getAttribute("data-batas"), c = BATAS[jenis]; if(!c) return;
+    var id = "batas-" + jenis + "-" + i;
+    box.innerHTML = '<label for="'+id+'">Hitung batas akhir pengisian ('+c.hari+' hari sejak '+c.dari+')</label>'
+      + '<input type="date" id="'+id+'">'
+      + '<p class="batas-hasil" aria-live="polite" hidden></p>'
+      + '<div class="batas-aksi" hidden><button type="button" class="btn" data-k="ics">Simpan ke kalender</button>'
+      + '<a class="btn" data-k="gcal" target="_blank" rel="noopener">Google Calendar</a></div>';
+    var inp = box.querySelector("input"), out = box.querySelector(".batas-hasil"), aksi = box.querySelector(".batas-aksi"), gcal = box.querySelector("[data-k=gcal]"), akhir = null;
+    function hitung(){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(inp.value)){ out.hidden = true; aksi.hidden = true; akhir = null; return; }
+      var awal = new Date(inp.value + "T00:00:00Z");
+      akhir = new Date(awal.getTime() + c.hari*864e5);
+      var n = new Date(), kini = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())), sisa = Math.round((akhir - kini)/864e5);
+      var ket = sisa > 0 ? "Sisa <b>" + sisa + " hari</b> dari hari ini." : sisa === 0 ? "<b>Hari ini hari terakhir.</b>" : '<span class="lewat">Sudah lewat ' + (-sisa) + ' hari.</span> Hubungi SDMU GLN.';
+      out.innerHTML = "Paling lambat diisi <b>" + tglId(akhir) + "</b>. " + ket;
+      out.hidden = false; aksi.hidden = sisa < 0;
+      var besok = new Date(akhir.getTime() + 864e5);
+      gcal.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Batas akhir " + c.nama)
+        + "&dates=" + tglKode(akhir) + "/" + tglKode(besok)
+        + "&details=" + encodeURIComponent("Batas akhir pengisian " + c.nama + " (" + c.hari + " hari sejak " + c.dari + " " + tglId(awal) + "). https://bit.ly/sdmglnc8");
+    }
+    inp.addEventListener("input", hitung); inp.addEventListener("change", hitung);
+    box.querySelector("[data-k=ics]").addEventListener("click", function(){
+      if(!akhir) return;
+      var besok = new Date(akhir.getTime() + 864e5), now = new Date().toISOString().replace(/[-:]/g,"").slice(0,15) + "Z";
+      var ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SDM GLN Cerdas//ID","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+        "UID:" + jenis + "-" + tglKode(akhir) + "-" + Date.now() + "@sdm-gln-cerdas","DTSTAMP:" + now,
+        "DTSTART;VALUE=DATE:" + tglKode(akhir),"DTEND;VALUE=DATE:" + tglKode(besok),
+        "SUMMARY:Batas akhir " + c.nama,
+        "DESCRIPTION:Batas akhir pengisian " + c.nama + " (" + c.hari + " hari sejak " + c.dari + "). https://bit.ly/sdmglnc8",
+        "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Batas akhir " + c.nama + " 2 hari lagi","TRIGGER:-PT39H","END:VALARM",
+        "END:VEVENT","END:VCALENDAR"].join("\r\n");
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar;charset=utf-8"}));
+      a.download = "batas-" + jenis + "-" + tglKode(akhir) + ".ics";
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      if(hitungAktif()) kirimHit("a=hit&k=" + encodeURIComponent("batas-" + jenis + "-ics"));
+    });
+    gcal.addEventListener("click", function(){ if(hitungAktif()) kirimHit("a=hit&k=" + encodeURIComponent("batas-" + jenis + "-gcal")); });
+  });
+}
 function umpanPanel(wadah, panel){
   if(!hitungAktif()) return;
   var bulan = hariIni().slice(0,7), key = "ub:"+panel+":"+bulan, sudah = null;
@@ -866,7 +931,7 @@ if (typeof document !== "undefined") {
   function bukaPanel(id, title){
     vbody.innerHTML = document.getElementById("tpl-" + id).innerHTML;
     if(!/cek$/.test(id)) umpanPanel(vbody, id);
-    pasangCek(vbody);
+    pasangCek(vbody); pasangBatas(vbody);
     document.querySelector(".viewer-hint").hidden = true; document.getElementById("viewer-note").hidden = true; vbody.scrollTop = 0;
     document.getElementById("viewer-title").textContent = title;
     if(!viewer.open){ if(viewer.showModal) viewer.showModal(); else viewer.setAttribute("open",""); }

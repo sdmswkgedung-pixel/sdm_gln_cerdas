@@ -1,7 +1,7 @@
 /* Service worker SDM GLN Cerdas: halaman tetap bisa dibuka saat sinyal lemah.
    Selalu ambil versi terbaru dari jaringan; cadangan dari cache hanya jika jaringan gagal.
    Naikkan VERSI bila ingin memaksa cache lama dibuang. */
-var VERSI = "sdm-gln-v7";
+var VERSI = "sdm-gln-v8";
 var AWAL = ["./", "./index.html", "./data/layanan.js", "./manifest.webmanifest",
   "./img/header.webp", "./img/header-hp.webp", "./img/masuk.svg", "./img/bekerja.svg", "./img/berkembang.svg", "./img/info.svg"];
 
