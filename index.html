@@ -642,7 +642,7 @@ function cardHtml(it){
       ? '<button type="button" class="btn" data-img="'+esc(l.url.slice(4))+'" data-title="'+esc(it.links ? l.label : it.name)+'"'+(it.note ? ' data-note="'+esc(it.note)+'"' : '')+'>'+esc(l.label)+'</button>'
       : '<a class="btn" href="'+esc(l.url)+'" target="_blank" rel="noopener"'+(l.lock?' title="Login akun @waskita.co.id"':'')+'>'+esc(l.label)+'</a>';
   }).join("");
-  return '<article class="card is-'+status+'" data-k="'+kode(it.name)+'" data-q="'+esc((it.name+" "+it.text+" "+it.who+" "+links.map(function(l){return l.label;}).join(" ")).toLowerCase())+'">'+
+  return '<article class="card is-'+status+'" data-k="'+kode(it.name)+'" data-q="'+esc((it.name+" "+it.text+" "+it.who+" "+(it.kata||"")+" "+links.map(function(l){return l.label;}).join(" ")).toLowerCase())+'">'+
     '<h3>'+esc(it.name)+'</h3><p>'+esc(it.text)+'</p><p class="who">Untuk: '+esc(it.who)+'</p>'+
     (locked && live ? '<p class="kunci">'+KUNCI+'Dibuka dengan akun @waskita.co.id</p>' : '')+
     '<div class="foot"><span class="chip '+status+'">'+LABEL[status]+'</span><span class="dibuka" hidden></span>'+
