@@ -610,7 +610,7 @@ footer .aksi[hidden]{display:none}
     <p class="small" id="diperbarui" hidden></p>
     <div class="aksi" id="aksi" hidden>
       <button type="button" class="btn-foot" id="pasang" hidden>Pasang di layar utama HP</button>
-      <a class="btn-foot" id="umpan" hidden target="_blank" rel="noopener">Beri masukan untuk halaman ini</a>
+      <a class="btn-foot" id="umpan" hidden target="_blank" rel="noopener" title="Login akun @waskita.co.id, tanpa nama">Beri masukan untuk halaman ini</a>
     </div>
     <p class="small" id="pasang-hint" hidden>Agar seperti aplikasi: buka di Chrome/Safari HP, lalu pilih menu browser → <b>Tambahkan ke layar utama</b>.</p>
   </div>
@@ -727,7 +727,7 @@ function umpanPanel(wadah, panel){
   var bulan = hariIni().slice(0,7), key = "ub:"+panel+":"+bulan, sudah = null;
   try { sudah = localStorage.getItem(key); } catch(e){}
   var box = document.createElement("div"); box.className = "ub"; box.setAttribute("role","group"); box.setAttribute("aria-label","Umpan balik panel ini");
-  var formLink = (typeof UMPAN_BALIK === "string" && /^https:\/\//.test(UMPAN_BALIK)) ? ' <a href="'+esc(UMPAN_BALIK)+'" target="_blank" rel="noopener">Ceritakan bagian yang membingungkan</a>.' : '';
+  var formLink = (typeof UMPAN_BALIK === "string" && /^https:\/\//.test(UMPAN_BALIK)) ? ' <a href="'+esc(UMPAN_BALIK)+'" target="_blank" rel="noopener">Ceritakan bagian yang membingungkan</a> (akun @waskita.co.id, tanpa nama).' : '';
   function selesai(v){
     box.innerHTML = v === "bingung" ? "<span>Terima kasih, masukan tersimpan." + formLink + "</span>" : "<span>Terima kasih, masukan tersimpan.</span>";
   }
