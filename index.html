@@ -163,6 +163,13 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
 .alur .pakai b{font-family:var(--f-display)}
 .alur kbd{font:inherit;font-weight:700;padding:0 5px;border:1px solid var(--line);border-radius:3px;background:var(--surface);white-space:nowrap}
 .tanya-kontak{margin:0;padding:12px 14px;background:var(--band);color:var(--band-ink);border-radius:4px;font-size:14.5px;overflow-wrap:anywhere}
+.cek{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
+.cek label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--surface);cursor:pointer;font-size:15px;line-height:1.5}
+.cek label:has(input:checked){border-color:#1f7a4d;background:color-mix(in srgb,#1f7a4d 8%,var(--surface))}
+.cek input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#1f7a4d}
+.cek-aksi{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.cek-hitung{font-size:14px;color:var(--ink-soft)}
+.cek-lanjut[aria-disabled="true"]{opacity:.4;pointer-events:none}
 .ub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:4px;font-size:14px;color:var(--ink)}
 .ub span{margin-right:4px}
 .ub button{font:inherit;font-weight:600;padding:7px 14px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
@@ -411,6 +418,23 @@ footer .aksi[hidden]{display:none}
       <div><dt>Saya butuh rujukan kontrak, klaim, atau regulasi jasa konstruksi.</dt><dd>Di <a href="https://linktr.ee/glncerdas" target="_blank" rel="noopener">Legal GLN Cerdas</a>.</dd></div>
     </dl>
     <p class="tanya-kontak"><b>Belum terjawab?</b> Kirim email ke sdm.gln@waskita.co.id.</p>
+  </div>
+</template>
+<template id="tpl-taksicek">
+  <div class="tanya">
+    <p class="org-note"><b>Sebelum mengisi form,</b> cek lima hal ini. Tiga kesalahan saja (bukti dipakai ulang, tangkapan riwayat perjalanan, e-receipt tidak lengkap) menyebabkan 60 dari 76 penolakan sejak Juli 2026. Tombol isi form aktif setelah semua dicentang.</p>
+    <div class="cek" data-cek="taksi">
+      <label><input type="checkbox"> <span><b>Perjalanan dinas, satu arah,</b> dan belum lewat <b>30 hari</b> sejak tanggal perjalanan.</span></label>
+      <label><input type="checkbox"> <span><b>Buktinya e-receipt dari operator</b>, bukan tangkapan riwayat perjalanan, rangkuman, atau rincian GoPay/OVO. Untuk DAMRI, kereta bandara, Commuter Line, dan TransJakarta: bukti bayar dan tiket.</span></label>
+      <label><input type="checkbox"> <span><b>Isinya terlihat utuh</b> dalam file JPG atau PNG: ID transaksi, tanggal dan jam, titik naik dan turun, jarak, serta rincian biaya.</span></label>
+      <label><input type="checkbox"> <span><b>E-receipt ini belum pernah saya ajukan</b> dan hanya dipakai untuk satu pengisian.</span></label>
+      <label><input type="checkbox"> <span><b>Nominal yang saya isi sama dengan bukti</b>, tanpa tip atau extra fee. Biaya tambahan hanya bila ada bukti tol/parkir resmi atau kwitansi bertanda tangan Kepala Departemen.</span></label>
+      <div class="cek-aksi">
+        <span class="cek-hitung" aria-live="polite">0 dari 5 dicentang</span>
+        <a class="btn cek-lanjut" href="https://tinyurl.com/ptjtaksionline8glnc" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Lanjut isi PTJ Taksi Online</a>
+      </div>
+    </div>
+    <p class="tanya-kontak"><b>Ragu soal bukti?</b> Buka tombol <kbd>Alur PTJ Taksi Online</kbd> pada kartu, atau hubungi SDMU GLN.</p>
   </div>
 </template>
 <template id="tpl-taksi">
@@ -748,6 +772,25 @@ function tambahan(){
 /* Umpan balik satu klik di bawah panel alur: "Jelas" / "Masih bingung".
    Dikirim ke penghitung yang sama dengan kode ub-<panel>-jelas / -bingung, tanpa nama.
    Satu perangkat satu suara per panel per bulan (localStorage). */
+/* Daftar cek sebelum isi form: tombol lanjut aktif setelah semua kotak dicentang. */
+function pasangCek(wadah){
+  wadah.querySelectorAll("[data-cek]").forEach(function(box){
+    var cbs = box.querySelectorAll("input[type=checkbox]"), btn = box.querySelector(".cek-lanjut"), info = box.querySelector(".cek-hitung");
+    function cek(){
+      var n = 0; cbs.forEach(function(c){ if(c.checked) n++; });
+      var ok = n === cbs.length;
+      info.textContent = ok ? "Semua sudah dicek. Silakan lanjut." : n + " dari " + cbs.length + " dicentang";
+      btn.setAttribute("aria-disabled", ok ? "false" : "true");
+      if(ok) btn.removeAttribute("tabindex"); else btn.setAttribute("tabindex","-1");
+    }
+    box.addEventListener("change", cek);
+    btn.addEventListener("click", function(e){
+      if(btn.getAttribute("aria-disabled") === "true"){ e.preventDefault(); return; }
+      if(hitungAktif()) kirimHit("a=hit&k=" + encodeURIComponent("cek-" + box.getAttribute("data-cek") + "-lanjut"));
+    });
+    cek();
+  });
+}
 function umpanPanel(wadah, panel){
   if(!hitungAktif()) return;
   var bulan = hariIni().slice(0,7), key = "ub:"+panel+":"+bulan, sudah = null;
@@ -806,7 +849,8 @@ if (typeof document !== "undefined") {
     var hint = document.querySelector(".viewer-hint"), vnote0 = document.getElementById("viewer-note");
     if(b.hasAttribute("data-panel")){
       vbody.innerHTML = document.getElementById("tpl-" + b.getAttribute("data-panel")).innerHTML;
-      umpanPanel(vbody, b.getAttribute("data-panel"));
+      if(b.getAttribute("data-panel") !== "taksicek") umpanPanel(vbody, b.getAttribute("data-panel"));
+      pasangCek(vbody);
       hint.hidden = true; vnote0.hidden = true; vbody.scrollTop = 0;
       document.getElementById("viewer-title").textContent = b.getAttribute("data-title");
       if(viewer.showModal) viewer.showModal(); else viewer.setAttribute("open","");
