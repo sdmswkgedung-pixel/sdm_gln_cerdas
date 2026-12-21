@@ -271,7 +271,7 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
 }
 
 /* Catatan & tim */
-.note{margin:30px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;max-width:70ch}
+.note{margin:18px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;max-width:70ch}
 .note strong{font-family:var(--f-display)}
 .team{padding:30px 0}
 .team ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -343,8 +343,6 @@ footer .aksi[hidden]{display:none}
 
   <div id="stages"></div>
   <p class="empty" id="kosong">Tidak ada layanan yang cocok. Coba kata lain, atau tanyakan ke sdm.gln@waskita.co.id.</p>
-
-  <p class="note"><strong>Tentang tes gaya kerja.</strong> Hasil tes hanya diketahui Anda dan tim SDM. Tes ini dipakai untuk saling memahami cara kerja dalam tim, bukan dasar penempatan atau promosi.</p>
 
   <section class="team" aria-labelledby="tim">
     <div class="stage-head"><h2 id="tim">Bagian di Departemen SDM &amp; Umum</h2></div>
@@ -646,7 +644,7 @@ function render(){
   var html = STAGES.map(function(s){
     return '<section class="stage" id="'+s.id+'" aria-labelledby="h-'+s.id+'">'+
       '<div class="stage-head"><img class="ilus" src="img/'+s.id+'.svg" width="52" height="52" alt="">'+(s.n?'<span class="n">'+s.n+'</span>':'')+'<h2 id="h-'+s.id+'">'+esc(s.title)+'</h2><p>'+esc(s.desc)+'</p></div>'+
-      '<div class="cards">'+s.items.map(cardHtml).join("")+'</div></section>';
+      '<div class="cards">'+s.items.map(cardHtml).join("")+'</div>'+(s.note ? '<p class="note">'+s.note+'</p>' : '')+'</section>';
   }).join("");
   document.getElementById("stages").innerHTML = html;
   /* Kata kunci pencarian ikut membaca isi panel alur (mis. "tol", "DAMRI", "kuitansi"). */

@@ -47,6 +47,7 @@ var STAGES = [
       { name:"Penggunaan Kendaraan Operasional Kantor", text:"Diisi setelah diantar oleh Pilot pulang pergi, dijemput, maupun di-drop.", who:"Pegawai kantor", status:"ok", url:"https://bit.ly/glncerdas" }
     ]},
   { id:"berkembang", n:"03", title:"Berkembang", desc:"Kenali gaya kerja Anda dan tingkatkan kompetensi.",
+    note:"<strong>Tentang tes gaya kerja.</strong> Hasil tes hanya diketahui Anda dan tim SDM. Tes ini dipakai untuk saling memahami cara kerja dalam tim, bukan dasar penempatan atau promosi.",
     items:[
       { name:"Tugas & Tanggung Jawab Jabatan", text:"Pedoman Tugas & Tanggung Jawab 2024. Ada di kumpulan link Kebijakan & Pedoman GLN Cerdas.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/hcm.buildingdiv" },
       { name:"WeLearn GLN Cerdas", text:"Panduan, login, dan kendala WeLearn, reset password email, aplikasi WEST, template & virtual background.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/sdm.gedung" },
