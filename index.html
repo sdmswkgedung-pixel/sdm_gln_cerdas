@@ -940,6 +940,11 @@ if (typeof document !== "undefined") {
     }, true);
   }
   document.getElementById("cari").addEventListener("input", function(){ tampilkan(); });
+  /* Contoh kata kunci bergantian di kolom cari (satu baris muat di HP kecil). */
+  (function(){
+    var inp = document.getElementById("cari"), contoh = ["mis. PKB, kacamata, SAP","mis. pilot, taksi","mis. reimbursement","mis. tugas & tanggung jawab"], i = 0;
+    setInterval(function(){ if(inp.value || document.activeElement === inp) return; i = (i + 1) % contoh.length; inp.placeholder = contoh[i]; }, 2500);
+  })();
   window.addEventListener("hashchange", function(){
     tampilkan();
     var sec = document.getElementById(location.hash.replace(/^#/, ""));
