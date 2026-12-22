@@ -83,7 +83,7 @@ h1 span{color:var(--accent)}
 .tagline{font-size:clamp(17px,2.4vw,21px);max-width:38ch;margin:0;text-wrap:balance}
 .rail{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none;margin:6px 0 0;padding:0}
 .rail li{display:flex;min-width:0}
-.rail a{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-decoration:none;padding:12px 14px;border:1px solid rgba(255,255,255,.22);border-top:3px solid var(--accent);border-radius:4px}
+.rail a{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-decoration:none;padding:12px 14px;border:1px solid rgba(255,255,255,.22);border-radius:4px}
 .rail a:hover{background:rgba(255,255,255,.08)}
 .rail .n{font-family:var(--f-display);font-weight:700;font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums}
 .rail .t{font-family:var(--f-display);font-weight:700;font-size:19px;line-height:1.15;overflow-wrap:anywhere}
@@ -103,13 +103,10 @@ h1 span{color:var(--accent)}
 .stage{padding:26px 0 8px}
 .stage-head{display:flex;gap:14px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px;flex-wrap:wrap}
 .stage-head .ilus{width:52px;height:52px;flex:none;padding:7px;border-radius:10px;background:color-mix(in srgb,var(--mc) 35%,var(--surface))}
-.stage-head .n{font-family:var(--f-display);font-weight:800;font-size:15px;background:var(--accent);color:var(--accent-ink);padding:2px 8px;border-radius:3px;font-variant-numeric:tabular-nums}
 h2{font-family:var(--f-display);font-weight:800;font-size:26px;margin:0;line-height:1.15}
 .stage-head p{margin:0;color:var(--ink-soft);font-size:15px;flex:1 1 260px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.card.is-ok{border-left-color:var(--ok)}
-.card.is-wait,.card.is-mail{border-left-color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .card h3{font-family:var(--f-display);font-weight:700;font-size:18px;margin:0;line-height:1.25;overflow-wrap:anywhere}
 .card p{margin:0;font-size:14.5px;color:var(--ink-soft)}
 .card .who{font-size:13px;color:var(--ink)}
@@ -126,9 +123,13 @@ h2{font-family:var(--f-display);font-weight:800;font-size:26px;margin:0;line-hei
 .chip.draft{color:var(--draft);background:var(--draft-bg)}
 .btn{font-weight:600;font-size:14px;text-decoration:none;background:var(--band);color:var(--band-ink);padding:7px 12px;border-radius:4px;border:1px solid var(--band)}
 .btn:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn-2{background:transparent;color:var(--ink);border-color:var(--ink-soft)}
+/* Mode gelap: tombol penuh dibuat terang agar tidak tenggelam di latar biru tua. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.btn-2):not(:hover){background:var(--ink);color:var(--paper);border-color:var(--ink)}}
+:root[data-theme="dark"] .btn:not(.btn-2):not(:hover){background:var(--ink);color:var(--paper);border-color:var(--ink)}
 :root[data-theme="dark"] .btn{border-color:var(--line)}
 .empty{display:none;padding:18px;border:1px dashed var(--line);border-radius:4px;color:var(--ink-soft)}
-.petunjuk{margin:22px 0 0;padding:16px 18px;border:1px dashed var(--line);border-radius:4px;color:var(--ink-soft);font-size:15px}
+.petunjuk{margin:22px 0 0;color:var(--ink-soft);font-size:15px}
 .petunjuk[hidden]{display:none}
 .rail a.aktif{background:color-mix(in srgb,var(--mc) 58%,transparent);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
 .kembali{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
@@ -347,12 +348,11 @@ footer .aksi[hidden]{display:none}
 #bekerja,.rail a[href="#bekerja"]{--mc:var(--m-bekerja)}
 #berkembang,.rail a[href="#berkembang"]{--mc:var(--m-berkembang)}
 #info,.rail a[href="#info"]{--mc:var(--m-info)}
-.rail a{border-top:4px solid var(--mc);background:color-mix(in srgb,var(--mc) 24%,transparent)}
+.rail a{background:color-mix(in srgb,var(--mc) 24%,transparent)}
 .rail a:hover{background:color-mix(in srgb,var(--mc) 40%,transparent)}
 .rail .n{color:var(--mc)}
 .stage-head{border-bottom-color:var(--mc)}
-.stage-head .n{background:var(--mc);color:#14233b}
-.stage .card{background:color-mix(in srgb,var(--mc) var(--tint),var(--surface));border-top:4px solid var(--mc)}
+
 </style>
 </head>
 <body>
@@ -387,7 +387,6 @@ footer .aksi[hidden]{display:none}
       <input id="cari" type="search" placeholder="mis. PKB, kacamata, SAP" autocomplete="off">
     </div>
     <div class="legend" aria-label="Arti status">
-      <span class="chip ok">Aktif</span> bisa dibuka
       <span class="chip draft">Disiapkan</span> belum rilis
       <span class="kunci-l">Dokumen bertanda gembok dibuka dengan akun @waskita.co.id</span>
     </div>
@@ -721,21 +720,23 @@ function cardHtml(it){
   var live = it.status==="ok" && links.length;
   var status = live ? "ok" : (it.status==="ok" ? "wait" : it.status);
   var btns = !live ? "" : links.map(function(l){
-    if(l.url.indexOf("panel:")===0) return '<button type="button" class="btn" data-panel="'+esc(l.url.slice(6))+'" data-title="'+esc(l.title || (it.links ? l.label : it.name))+'">'+esc(l.label)+'</button>';
+    /* Pada kartu berisi beberapa tombol: Alur/lihat = tombol garis, isi form = tombol penuh. */
+    var cls = it.links && ((l.url.indexOf("panel:")===0 && !/cek$/.test(l.url)) || l.url.indexOf("img:")===0) ? "btn btn-2" : "btn";
+    if(l.url.indexOf("panel:")===0) return '<button type="button" class="'+cls+'" data-panel="'+esc(l.url.slice(6))+'" data-title="'+esc(l.title || (it.links ? l.label : it.name))+'">'+esc(l.label)+'</button>';
     return l.url.indexOf("img:")===0
-      ? '<button type="button" class="btn" data-img="'+esc(l.url.slice(4))+'" data-title="'+esc(it.links ? l.label : it.name)+'"'+(it.note ? ' data-note="'+esc(it.note)+'"' : '')+'>'+esc(l.label)+'</button>'
+      ? '<button type="button" class="'+cls+'" data-img="'+esc(l.url.slice(4))+'" data-title="'+esc(it.links ? l.label : it.name)+'"'+(it.note ? ' data-note="'+esc(it.note)+'"' : '')+'>'+esc(l.label)+'</button>'
       : '<a class="btn" href="'+esc(l.url)+'" target="_blank" rel="noopener"'+(l.lock?' title="Login akun @waskita.co.id"':'')+'>'+esc(l.label)+'</a>';
   }).join("");
   return '<article class="card is-'+status+'" data-k="'+kode(it.name)+'" data-q="'+esc((it.name+" "+it.text+" "+it.who+" "+(it.kata||"")+" "+links.map(function(l){return l.label;}).join(" ")).toLowerCase())+'">'+
     '<h3>'+esc(it.name)+'</h3><p>'+esc(it.text)+'</p><p class="who">Untuk: '+esc(it.who)+'</p>'+
     (locked && live ? '<p class="kunci">'+KUNCI+'Dibuka dengan akun @waskita.co.id</p>' : '')+
-    '<div class="foot"><span class="chip '+status+'">'+LABEL[status]+'</span><span class="dibuka" hidden></span>'+
+    '<div class="foot">'+(status==="ok" ? '' : '<span class="chip '+status+'">'+LABEL[status]+'</span>')+'<span class="dibuka" hidden></span>'+
     (it.links ? '' : btns)+'</div>'+(it.links && btns ? '<div class="links">'+btns+'</div>' : '')+'</article>';
 }
 function render(){
   var html = STAGES.map(function(s){
     return '<section class="stage" id="'+s.id+'" aria-labelledby="h-'+s.id+'">'+
-      '<div class="stage-head"><img class="ilus" src="img/'+s.id+'.svg" width="52" height="52" alt="">'+(s.n?'<span class="n">'+s.n+'</span>':'')+'<h2 id="h-'+s.id+'">'+esc(s.title)+'</h2><p>'+esc(s.desc)+'</p><button type="button" class="kembali" data-kembali>&#8592; Menu utama</button></div>'+
+      '<div class="stage-head"><img class="ilus" src="img/'+s.id+'.svg" width="52" height="52" alt="">'+'<h2 id="h-'+s.id+'">'+esc(s.title)+'</h2><p>'+esc(s.desc)+'</p><button type="button" class="kembali" data-kembali>&#8592; Menu utama</button></div>'+
       '<div class="cards">'+s.items.map(cardHtml).join("")+'</div>'+(s.note ? '<p class="note">'+s.note+'</p>' : '')+'<div class="kembali-bawah"><button type="button" class="kembali" data-kembali>&#8592; Kembali ke menu utama</button></div></section>';
   }).join("");
   document.getElementById("stages").innerHTML = html;
