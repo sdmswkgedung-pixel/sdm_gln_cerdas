@@ -1,7 +1,7 @@
 {
   "name": "SDM GLN Cerdas",
   "short_name": "SDM GLN",
-  "description": "Semua layanan SDM & Umum Divisi Gedung & Luar Negeri Waskita, dari satu halaman.",
+  "description": "Layanan SDM & Umum Divisi Gedung & Luar Negeri Waskita untuk pegawai kantor dan proyek.",
   "lang": "id",
   "start_url": "./",
   "scope": "./",
