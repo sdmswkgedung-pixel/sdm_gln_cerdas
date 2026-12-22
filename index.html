@@ -815,6 +815,7 @@ function tambahan(){
   if(!standalone && /Android|iPhone|iPad/i.test(navigator.userAgent)) hint.hidden = false;
   window.addEventListener("beforeinstallprompt", function(e){
     e.preventDefault(); hint.hidden = true; pasang.hidden = false; aksi.hidden = false;
+    if(!/Android|iPhone|iPad/i.test(navigator.userAgent)) pasang.textContent = "Pasang sebagai aplikasi di komputer";
     pasang.onclick = function(){ pasang.hidden = true; e.prompt(); };
   });
   var el = document.getElementById("diperbarui");
