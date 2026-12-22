@@ -248,7 +248,34 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
 .org-top.akhir{padding-bottom:0}
 .org-box.proyek{font-family:var(--f-body);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);border-color:var(--line);min-width:0;padding:7px 26px}
 @media (max-width:900px){.org-depts{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:560px){.org-depts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* HP: bagan dibuat pohon menurun dengan garis penghubung, supaya terbaca sebagai struktur. */
+@media (max-width:560px){
+  .org-chart{--garis:2px solid var(--ink-soft);padding-top:6px}
+  .org-top{justify-content:flex-start;position:relative;padding-bottom:18px;flex-wrap:nowrap;gap:8px}
+  .org-top::after{content:"";position:absolute;left:20px;bottom:0;height:18px;border-left:var(--garis)}
+  .org-top .org-box{min-width:0;text-align:left;padding:9px 14px}
+  .org-top.two .org-box{flex:1 1 0}
+  .org-depts{display:block;border-top:0;padding:0;margin-left:20px}
+  .org-dept,.org-bawah .org-top:first-child{position:relative;padding:0 0 10px 22px}
+  .org-dept::before,.org-bawah .org-top:first-child::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:var(--garis)}
+  .org-dept::after,.org-bawah .org-top:first-child::after{content:"";position:absolute;left:0;top:24px;width:22px;height:0;border:0;border-top:var(--garis)}
+  .org-dept h3{text-align:left;padding:8px 12px;border-top-width:1px;border-left:4px solid var(--accent)}
+  .org-dept ul{margin:8px 0 0 14px;gap:0}
+  .org-dept li{position:relative;text-align:left;margin-left:18px;margin-bottom:6px}
+  .org-dept li::before{content:"";position:absolute;left:-19px;top:-8px;bottom:-6px;border-left:var(--garis)}
+  .org-dept li::after{content:"";position:absolute;left:-19px;top:50%;width:18px;border-top:var(--garis)}
+  .org-dept li:last-child::before{bottom:50%}
+  .org-bawah{padding-top:0;margin-left:20px}
+  .org-bawah .org-top:first-child{padding-bottom:18px}
+  .org-bawah .org-top:first-child::before{bottom:auto;height:24px}
+  .org-bawah .org-top:first-child .org-box{position:relative}
+  .org-bawah .org-top:first-child .org-box::after{content:"";position:absolute;left:19px;top:100%;height:18px;border-left:var(--garis)}
+  .org-top.akhir{margin-left:42px;padding-left:20px;padding-bottom:0}
+  .org-top.akhir::after{display:none}
+  .org-top.akhir .org-box{position:relative}
+  .org-top.akhir .org-box::before{content:"";position:absolute;right:100%;top:50%;width:20px;border-top:var(--garis)}
+  .org-top.akhir::before{content:"";position:absolute;left:0;top:0;height:50%;border-left:var(--garis)}
+}
 .viewer-hint{margin:0;padding:6px 14px;font-size:13px;color:var(--ink-soft)}
 .viewer-body{overflow:auto;padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
 .viewer-body img{display:block;flex:0 0 auto;width:100%;height:auto;cursor:zoom-in;border:1px solid var(--line)}
