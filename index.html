@@ -148,13 +148,15 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
 .viewer-note{margin:0;padding:10px 14px 0;font-size:14.5px}
 .viewer-note[hidden],.viewer-hint[hidden]{display:none}
 .tanya{padding-top:12px;display:flex;flex-direction:column;gap:12px}
-.faq{margin:0;display:flex;flex-direction:column;gap:8px}
-.faq div{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:10px 12px;background:var(--paper)}
+.faq{margin:0;display:flex;flex-direction:column}
+.faq div{border-bottom:1px solid var(--line);padding:12px 0}
+.faq div:last-child{border-bottom:0}
 .faq dt{font-family:var(--f-display);font-weight:700;font-size:15.5px;line-height:1.3}
 .faq dd{margin:4px 0 0;font-size:14.5px}
 .faq a,.tanya a{font-weight:600}
-.alur{margin:0;display:flex;flex-direction:column;gap:10px}
-.alur section{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:12px 14px;background:var(--paper)}
+.alur{margin:0;display:flex;flex-direction:column}
+.alur section{border-top:1px solid var(--line);padding:14px 0}
+.alur section:first-child{border-top:0;padding-top:4px}
 .alur h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:16px;line-height:1.3}
 .alur h3 small{display:block;font-weight:600;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
 .alur p{margin:6px 0 0;font-size:14.5px}
@@ -170,7 +172,7 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
 .cek-aksi{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
 .cek-hitung{font-size:14px;color:var(--ink-soft)}
 .cek-lanjut[aria-disabled="true"]{opacity:.4;pointer-events:none}
-.batas{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;background:var(--surface);padding:12px 14px;margin:0 0 16px;font-size:15px}
+.batas{border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:12px 14px;margin:0 0 16px;font-size:15px}
 .batas label{display:block;font-weight:700;margin:0 0 6px}
 .batas input[type=date]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:inherit;min-height:40px}
 .batas-hasil{margin:10px 0 0;line-height:1.5}
@@ -200,7 +202,7 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
   .kal td:nth-child(2){font-weight:600}
 }
 .gk{padding-top:12px;display:flex;flex-direction:column;gap:12px}
-.gk-rule{margin:0;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;background:var(--paper);font-size:14px}
+.gk-rule{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);font-size:14px}
 .gk-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-soft)}
 .gk-legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .gk-legend i.a,.gk-bar .a{background:var(--band)}
@@ -217,13 +219,13 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
 .gk-read{margin:0;padding-left:18px;font-size:14px;color:var(--ink-soft)}
 .gk-read b{color:var(--ink)}
 .gk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-.gk-dept{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px;padding:10px 12px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
+.gk-dept{border:1px solid var(--line);border-radius:4px;padding:10px 12px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
 .gk-dept h3{font-family:var(--f-display);font-weight:700;font-size:16px;margin:0;line-height:1.25}
 .gk-lead{margin:0;font-size:14.5px;font-weight:600}
 .gk-x{margin:0;font-size:13px;color:var(--ink-soft)}
 .peta{padding-top:12px;display:flex;flex-direction:column;gap:12px}
 .peta-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.peta-kpi div{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px;padding:10px 12px;background:var(--paper);display:flex;flex-direction:column}
+.peta-kpi div{border:1px solid var(--line);border-radius:4px;padding:10px 12px;background:var(--paper);display:flex;flex-direction:column}
 .peta-kpi b{font-family:var(--f-display);font-weight:800;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
 .peta-kpi span{font-size:13.5px;color:var(--ink-soft)}
 .peta-h{font-family:var(--f-display);font-weight:700;font-size:18px;margin:4px 0 0}
@@ -240,13 +242,12 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
 .org-box.lead{background:var(--band);color:var(--band-ink);border-color:var(--band);border-bottom:4px solid var(--accent)}
 .org-depts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;border-top:2px solid var(--ink-soft);padding-top:14px;align-items:start}
 .org-dept{display:flex;flex-direction:column;gap:6px;min-width:0}
-.org-dept h3{font-family:var(--f-display);font-weight:700;font-size:14px;line-height:1.25;margin:0;text-align:center;padding:10px 6px;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px;background:var(--paper);overflow-wrap:anywhere}
-.org-dept h3 small{display:block;font-family:var(--f-body);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.org-dept h3{font-family:var(--f-display);font-weight:700;font-size:14px;line-height:1.25;margin:0;text-align:center;padding:10px 6px;border:1px solid var(--line);border-radius:4px;background:var(--paper);overflow-wrap:anywhere}
 .org-dept ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.org-dept li{text-align:center;font-size:13.5px;font-weight:600;padding:7px 6px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.org-dept li{text-align:center;font-size:13.5px;font-weight:500;padding:3px 6px}
 .org-bawah{padding-top:22px}
 .org-top.akhir{padding-bottom:0}
-.org-box.proyek{font-family:var(--f-body);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);border-color:var(--line);min-width:0;padding:7px 26px}
+.org-box.proyek{font-family:var(--f-body);font-weight:600;font-size:14px;color:var(--ink-soft);border-color:var(--line);border-style:dashed;min-width:0;padding:7px 26px}
 @media (max-width:900px){.org-depts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* HP: bagan dibuat pohon menurun dengan garis penghubung, supaya terbaca sebagai struktur. */
 @media (max-width:560px){
@@ -259,7 +260,7 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
   .org-dept,.org-bawah .org-top:first-child{position:relative;padding:0 0 10px 22px}
   .org-dept::before,.org-bawah .org-top:first-child::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:var(--garis)}
   .org-dept::after,.org-bawah .org-top:first-child::after{content:"";position:absolute;left:0;top:24px;width:22px;height:0;border:0;border-top:var(--garis)}
-  .org-dept h3{text-align:left;padding:8px 12px;border-top-width:1px;border-left:4px solid var(--accent)}
+  .org-dept h3{text-align:left;padding:9px 12px}
   .org-dept ul{margin:8px 0 0 14px;gap:0}
   .org-dept li{position:relative;text-align:left;margin-left:18px;margin-bottom:6px}
   .org-dept li::before{content:"";position:absolute;left:-19px;top:-8px;bottom:-6px;border-left:var(--garis)}
@@ -420,13 +421,13 @@ footer .aksi[hidden]{display:none}
     <div class="org-top"><div class="org-box lead">Kepala Divisi Gedung &amp; Luar Negeri</div></div>
     <div class="org-top two"><div class="org-box">Wakil Kepala Divisi 1</div><div class="org-box">Wakil Kepala Divisi 2</div></div>
     <div class="org-depts">
-      <section class="org-dept"><h3><small>Departemen</small>Keuangan dan Akuntansi</h3></section>
-      <section class="org-dept"><h3><small>Departemen</small>SDM dan Umum</h3></section>
-      <section class="org-dept"><h3><small>Departemen</small>Teknik, Mutu dan K3L</h3></section>
-      <section class="org-dept"><h3><small>Departemen</small>Anggaran</h3></section>
-      <section class="org-dept"><h3><small>Departemen</small>Pemasaran</h3><ul><li>Pemasaran 1</li><li>Pemasaran 2</li></ul></section>
-      <section class="org-dept"><h3><small>Departemen</small>Legal dan Manajemen Risiko</h3></section>
-      <section class="org-dept"><h3><small>Departemen</small>Pengendalian</h3><ul><li>Pengendalian 1</li><li>Pengendalian 2</li><li>Pengendalian 3</li><li>Pengendalian 4</li></ul></section>
+      <section class="org-dept"><h3>Departemen Keuangan dan Akuntansi</h3></section>
+      <section class="org-dept"><h3>Departemen SDM dan Umum</h3></section>
+      <section class="org-dept"><h3>Departemen Teknik, Mutu dan K3L</h3></section>
+      <section class="org-dept"><h3>Departemen Anggaran</h3></section>
+      <section class="org-dept"><h3>Departemen Pemasaran</h3><ul><li>Pemasaran 1</li><li>Pemasaran 2</li></ul></section>
+      <section class="org-dept"><h3>Departemen Legal dan Manajemen Risiko</h3></section>
+      <section class="org-dept"><h3>Departemen Pengendalian</h3><ul><li>Pengendalian 1</li><li>Pengendalian 2</li><li>Pengendalian 3</li><li>Pengendalian 4</li></ul></section>
     </div>
     <div class="org-bawah">
       <div class="org-top"><div class="org-box">Kepala Cabang Luar Negeri</div></div>
@@ -954,10 +955,10 @@ if (typeof document !== "undefined") {
   tampilkan();
   tambahan();
   var viewer = document.getElementById("viewer"), vbody = document.getElementById("viewer-body");
-  /* Panel daftar cek tidak diberi bilah umpan balik. */
+  /* Bilah umpan balik hanya untuk panel alur. */
   function bukaPanel(id, title){
     vbody.innerHTML = document.getElementById("tpl-" + id).innerHTML;
-    if(!/cek$/.test(id)) umpanPanel(vbody, id);
+    if(["taksi","jamuan","stpd","west"].indexOf(id) >= 0) umpanPanel(vbody, id);
     pasangCek(vbody); pasangBatas(vbody);
     document.querySelector(".viewer-hint").hidden = true; document.getElementById("viewer-note").hidden = true; vbody.scrollTop = 0;
     document.getElementById("viewer-title").textContent = title;
