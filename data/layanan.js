@@ -55,7 +55,7 @@ var STAGES = [
       { name:"Tes MBTI", text:"Tes pilihan ganda dua opsi. Hasil dikirim otomatis ke email Anda. Hanya bisa diisi satu kali. Ada undangan di email @waskita.co.id.", who:"Jabatan proyek", status:"ok", url:"https://tinyurl.com/mbtiglncerdas" },
       { name:"Kesiapan Pegawai dalam Menjabat", text:"Pengisian bagi pegawai yang akan diusulkan menjabat, beserta rekap jumlah yang sudah mengisi, lulus, dan belum lulus. Ada email ke alamat email pegawai @waskita.co.id.", who:"Pegawai yang akan diusulkan menjabat", status:"draft", url:"" }
     ]},
-  { id:"info", n:"04", title:"Pusat Informasi", desc:"Kumpulan link dan informasi dari tim SDM GLN. Pilih menurut topik yang Anda cari.",
+  { id:"info", n:"04", title:"Pusat Informasi", desc:"Kumpulan link dan informasi dari tim SDMU GLN. Pilih menurut topik yang Anda cari.",
     items:[
       { name:"Tanya SDM", text:"Pertanyaan yang sering muncul dan tempat menemukan jawabannya: PKB, AKHLAK, klaim, password SAP dan email, WeLearn, WEST.", who:"Seluruh pegawai", status:"ok", url:"panel:tanya" },
       { name:"Kalender SDM", text:"Tenggat yang perlu diingat: klaim kacamata & alat bantu dengar awal Desember dan Penilaian AKHLAK sekitar 15 Desember, tiap tahun (tanggal pasti lewat surat MSDM).", who:"Seluruh pegawai", status:"ok", url:"panel:kalender" },
