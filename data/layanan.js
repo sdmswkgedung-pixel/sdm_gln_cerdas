@@ -17,11 +17,11 @@
 /* Link OneDrive akun sdm.gln (folder "3. GLN Cerdas_Website"), dibagikan
    ke "People in Waskita Karya" — hanya bisa dibuka akun @waskita.co.id. */
 var OD = {
-  onboarding: "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQD6VjLyra0zSanU1P1MKfupAULA4CIeUT_DsWxn2z7YI94?e=TRqoNw",
-  akhlak:     "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQCHl-gpBTCDTZ_sfpbgVMNGAbXgZhl94pyl0lnQW-s2WlQ?e=EnNBwV",
-  kacamata:   "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQCGjGUV_hXATp7KHyCHVbfBATqBs10LnnNA5Do6N7tzCQc?e=1x0uIm",
-  petaProvinsi: "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQDMsD-e8h8RRppft2MDc9jpAeum3OPcQqULem-aCqCN17k?e=lsbGet",  /* Peta per Provinsi.pdf */
-  gayaHasil:    "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQAZ47gssSDARZZcoiNyr67GAVSlrCzSl6ShpzCPhZ6xcKk?e=u1qqss"   /* Hasil Gaya Kerja - Kantor Divisi.pdf */
+  onboarding: "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQC-7Vbr2KvdQovkQSc7bxTFAeKZ79wxMkcKBIKIe9UGq24?e=EZvzHp",
+  akhlak:     "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQCHl-gpBTCDTZ_sfpbgVMNGAVcJSbHyJ3TD7OuB8anWCEU?e=9x5MuV",
+  kacamata:   "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQCGjGUV_hXATp7KHyCHVbfBAb5oi0dxhMYiPWOmyH3m7Ec?e=I1refC",
+  petaProvinsi: "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQDMsD-e8h8RRppft2MDc9jpAdAG9VIV4SuQqWrPX4-zlag?e=QlosFj",  /* Peta per Provinsi.pdf */
+  gayaHasil:    "https://ptwaskita-my.sharepoint.com/:b:/g/personal/sdm_gln_waskita_co_id/IQAZ47gssSDARZZcoiNyr67GAQHCkn0r7fJwSiFYuRPBk7o?e=zAOnb4"   /* Hasil Gaya Kerja - Kantor Divisi.pdf */
 };
 
 /* Penghitung klik & kunjungan. Isi dengan Web app URL Apps Script (akhiran /exec),
