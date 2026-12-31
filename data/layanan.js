@@ -49,7 +49,6 @@ var STAGES = [
   { id:"berkembang", n:"03", title:"Berkembang", desc:"Kenali gaya kerja Anda dan tingkatkan kompetensi.",
     note:"<strong>Tentang tes gaya kerja.</strong> Hasil tes hanya diketahui Anda dan tim SDM. Tes ini dipakai untuk saling memahami cara kerja dalam tim, bukan dasar penempatan atau promosi.",
     items:[
-      { name:"Tugas & Tanggung Jawab Jabatan", kata:"tugas dan tanggung jawab tupoksi jobdesk uraian jabatan", text:"Pedoman Tugas & Tanggung Jawab 2024. Ada di kumpulan link Kebijakan & Pedoman GLN Cerdas.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/hcm.buildingdiv" },
       { name:"WeLearn GLN Cerdas", text:"Panduan, login, dan kendala WeLearn, reset password email, aplikasi WEST, template & virtual background.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/sdm.gedung" },
       { name:"Gaya Kerja & Kolaborasi Tim", text:"Tes khusus gaya kerja dan kolaborasi tim untuk pegawai kantor divisi. Pegawai mengisi 1 kali, masa 6 bulan.", who:"Kantor divisi", status:"ok", links:[ { label:"Isi Tes", url:"https://tinyurl.com/gakerkotimglnc" }, { label:"Lihat Hasil Divisi & Departemen", url:OD.gayaHasil, lock:true } ] },
       { name:"Tes MBTI", text:"Tes pilihan ganda dua opsi. Hasil dikirim otomatis ke email Anda. Hanya bisa diisi satu kali. Ada undangan di email @waskita.co.id.", who:"Jabatan proyek", status:"ok", url:"https://tinyurl.com/mbtiglncerdas" },
@@ -59,7 +58,8 @@ var STAGES = [
     items:[
       { name:"Tanya SDM", text:"Pertanyaan yang sering muncul dan tempat menemukan jawabannya: PKB, AKHLAK, klaim, password SAP dan email, WeLearn, WEST.", who:"Seluruh pegawai", status:"ok", url:"panel:tanya" },
       { name:"Kalender SDM", text:"Tenggat yang perlu diingat: klaim kacamata & alat bantu dengar awal Desember dan Penilaian AKHLAK sekitar 15 Desember, tiap tahun (tanggal pasti lewat surat MSDM).", who:"Seluruh pegawai", status:"ok", url:"panel:kalender" },
-      { name:"Kebijakan & Pedoman GLN Cerdas", text:"PKB 2025–2027, Pedoman Tugas & Tanggung Jawab, Kebijakan Waskita, PW terbaru.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/hcm.buildingdiv" },
+      { name:"Regulasi SDM", kata:"tugas dan tanggung jawab tupoksi jobdesk uraian jabatan prosedur waskita pw sdm pw hcm pw msdm pw ppp pedoman organisasi aturan", text:"PW-MSDM, Pedoman Tugas & Tanggung Jawab, dan PW-PPP edisi yang berlaku, beserta riwayat edisinya.", who:"Seluruh pegawai", status:"ok", url:"panel:regulasi" },
+      { name:"Kebijakan & Pedoman GLN Cerdas", text:"PKB 2025–2027, Kebijakan Waskita, dan panduan AKHLAK & KPI. PW bidang SDM dan Pedoman Tugas & Tanggung Jawab ada di menu Regulasi SDM.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/hcm.buildingdiv" },
       { name:"AKHLAK & KPI Individu", text:"Panduan pengisian Self Report AKHLAK dan KPI Individu & PKP, serta penjelasan manfaat penilaian AKHLAK bagi pegawai.", who:"Seluruh pegawai", status:"ok", links:[
           { label:"Panduan AKHLAK & KPI", url:"https://linktr.ee/hcm.buildingdiv" },
           { label:"Apa Manfaatnya buat SAYA", url:OD.akhlak, lock:true } ] },

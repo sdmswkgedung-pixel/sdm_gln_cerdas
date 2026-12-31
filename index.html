@@ -162,6 +162,21 @@ dialog#viewer::backdrop{background:rgba(10,18,32,.7)}
 .alur .pakai{margin:8px 0 0;padding:8px 10px;border-radius:4px;background:var(--surface);border:1px solid var(--line);font-size:13.5px}
 .alur .pakai b{font-family:var(--f-display)}
 .alur kbd{font:inherit;font-weight:700;padding:0 5px;border:1px solid var(--line);border-radius:3px;background:var(--surface);white-space:nowrap}
+.reg-item{border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:14px 16px}
+.reg-item h3,.reg-riwayat h4{margin:0;font-family:var(--f-display);font-size:17px;line-height:1.3;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.reg-item dl{margin:8px 0 0;font-size:14.5px}
+.reg-item dl div{display:flex;gap:10px;padding:2px 0}
+.reg-item dt{flex:0 0 92px;color:var(--ink-soft)}
+.reg-item dd{margin:0}
+.reg-aksi{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.reg-riwayat{border-top:1px solid var(--line);padding-top:10px}
+.reg-riwayat summary{cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:16px;padding:6px 0}
+.reg-riwayat h4{font-size:15px;margin-top:14px}
+.reg-riwayat ul{list-style:none;margin:6px 0 0;padding:0;font-size:14.5px}
+.reg-riwayat li{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.reg-riwayat li b{flex:0 0 92px;font-weight:600;font-variant-numeric:tabular-nums}
+.reg-riwayat li span{color:var(--ink-soft)}
+.reg-ket{margin:8px 0 0;font-size:13.5px;color:var(--ink-soft)}
 .tanya-kontak{margin:0;padding:12px 14px;background:var(--band);color:var(--band-ink);border-radius:4px;font-size:14.5px;overflow-wrap:anywhere}
 .cek{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
 .cek label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--surface);cursor:pointer;font-size:15px;line-height:1.5}
@@ -432,11 +447,44 @@ footer .aksi[hidden]{display:none}
   <p class="org-note">Cabang Luar Negeri berada langsung di bawah Kepala Divisi sejak 2 Desember 2026 (SK 59/SK/WK/2026). Pemasaran dan Pengendalian dibagi menjadi beberapa departemen sesuai kebutuhan divisi.</p>
 </template>
 
+<template id="tpl-regulasi">
+  <div class="tanya reg">
+    <p class="org-note">Regulasi internal bidang SDM. Tombol Buka hanya untuk edisi yang berlaku, dibuka dengan akun @waskita.co.id. Diperbarui 31 Desember 2026.</p>
+    <section class="reg-item">
+      <h3>PW-MSDM <span class="chip ok">Berlaku</span></h3>
+      <dl><div><dt>Nama lama</dt><dd>PW-SDM, PW-HCM</dd></div><div><dt>Revisi</dt><dd>04</dd></div><div><dt>Edisi</dt><dd>September 2026</dd></div></dl>
+      <div class="reg-aksi"><a class="btn" href="https://ptwaskita.sharepoint.com/:b:/s/DepartemenSistem/IQDPlJFkbCfDSo1b7C5dAbgHAU0PRC9AMfLozl8mT-qWAoY?e=7IccRf" target="_blank" rel="noopener">Buka PW-MSDM</a></div>
+    </section>
+    <section class="reg-item">
+      <h3>Pedoman Tugas &amp; Tanggung Jawab <span class="chip ok">Berlaku</span></h3>
+      <dl><div><dt>Nama lama</dt><dd>PW Organisasi</dd></div><div><dt>Revisi</dt><dd>04</dd></div><div><dt>Edisi</dt><dd>Desember 2024</dd></div></dl>
+      <div class="reg-aksi"><a class="btn" href="https://ptwaskita.sharepoint.com/:b:/s/DepartemenSistem/EaEsE-bstspHg2U8ePOunk0BX2H_w7J-07AGA0RZ0ZKCsQ?e=hRq4pa" target="_blank" rel="noopener">Buka Pedoman</a><a class="btn btn-2" href="https://bit.ly/pedomantugasdes24" target="_blank" rel="noopener">Cari per jabatan</a></div>
+    </section>
+    <section class="reg-item">
+      <h3>PW-PPP <span class="chip ok">Berlaku</span></h3>
+      <dl><div><dt>Revisi</dt><dd>01</dd></div><div><dt>Edisi</dt><dd>Oktober 2024</dd></div><div><dt>Isi</dt><dd>Folder dokumen dan form</dd></div></dl>
+      <div class="reg-aksi"><a class="btn" href="https://ptwaskita.sharepoint.com/:f:/s/DepartemenSistem/EvGNFwqbTG5KrIBwjoqr1VwBLiN9mqzhVodaSeZrIvXQgw?e=x0iaLk" target="_blank" rel="noopener">Buka PW-PPP</a></div>
+    </section>
+    <details class="reg-riwayat">
+      <summary>Riwayat regulasi</summary>
+      <p class="reg-ket">Edisi di bawah ini sudah tidak berlaku dan tidak disediakan tautannya.</p>
+      <h4>PW-MSDM <span class="chip draft">Tidak berlaku</span></h4>
+      <ul><li><b>Des 2024</b><span>PW-HCM</span></li><li><b>Okt 2023</b><span>PW-HCM</span></li><li><b>Mei 2020</b><span>PW-HCM</span></li><li><b>Mei 2019</b><span>PW-HCM</span></li><li><b>Okt 2018</b><span>PW-HCM</span></li><li><b>Agu 2017</b><span>PW-SDM</span></li><li><b>Sep 2016</b><span>PW-SDM</span></li><li><b>Nov 2015</b><span>PW-SDM</span></li><li><b>Sep 2014</b><span>PW-SDM</span></li><li><b>2012</b><span>Terbagi dalam beberapa PW</span></li><li><b>2010</b><span>PW-BSDM&amp;S</span></li><li><b>2009</b><span>PW-BSDM</span></li></ul>
+      <h4>Pedoman Tugas &amp; Tanggung Jawab <span class="chip draft">Tidak berlaku</span></h4>
+      <ul><li><b>Mar 2024</b><span>Pedoman Tugas &amp; Tanggung Jawab</span></li><li><b>Jun 2021</b><span>Pedoman Tugas &amp; Tanggung Jawab</span></li><li><b>Mei 2020</b><span>Pedoman Tugas &amp; Tanggung Jawab</span></li><li><b>Mei 2019</b><span>PW Organisasi</span></li><li><b>Okt 2018</b><span>PW Organisasi</span></li><li><b>Agu 2017</b><span>PW Organisasi</span></li><li><b>Okt 2016</b><span>PW Organisasi</span></li><li><b>Jul 2015</b><span>PW Organisasi</span></li><li><b>2014</b><span>PW Organisasi</span></li><li><b>2012</b><span>PW Organisasi</span></li><li><b>2010</b><span>PW Organisasi</span></li></ul>
+      <h4>PW-PPP <span class="chip draft">Tidak berlaku</span></h4>
+      <ul><li><b>Jun 2023</b><span>PW-PPP, edisi pertama</span></li></ul>
+      <p class="reg-ket">Sebelum 2023, isi PW-PPP diatur di dalam PW-HCM.</p>
+      <p class="reg-ket">Riwayat 2009–2012 berdasarkan Daftar Prosedur Waskita 2009–2023.</p>
+    </details>
+  </div>
+</template>
 <template id="tpl-tanya">
   <div class="tanya">
     <p class="org-note">Pertanyaan yang sering muncul dan tempat menemukan jawabannya.</p>
     <dl class="faq">
-      <div><dt>Di mana saya bisa membaca PKB 2025–2027, Kebijakan Waskita, dan Pedoman Tugas &amp; Tanggung Jawab?</dt><dd>Semua ada di <a href="https://linktr.ee/hcm.buildingdiv" target="_blank" rel="noopener">Kebijakan &amp; Pedoman GLN Cerdas</a>.</dd></div>
+      <div><dt>Di mana saya bisa membaca PKB 2025–2027 dan Kebijakan Waskita?</dt><dd>Ada di <a href="https://linktr.ee/hcm.buildingdiv" target="_blank" rel="noopener">Kebijakan &amp; Pedoman GLN Cerdas</a>.</dd></div>
+      <div><dt>Di mana Pedoman Tugas &amp; Tanggung Jawab dan PW bidang SDM yang berlaku?</dt><dd>Ada di <button type="button" class="lnk" data-panel="regulasi" data-title="Regulasi SDM">Regulasi SDM</button>, lengkap dengan riwayat edisinya.</dd></div>
       <div><dt>Bagaimana cara mengisi Self Report AKHLAK dan KPI Individu?</dt><dd>Panduannya ada di <a href="https://linktr.ee/hcm.buildingdiv" target="_blank" rel="noopener">Kebijakan &amp; Pedoman GLN Cerdas</a>. Penilaian AKHLAK ditutup tiap tahun sekitar 15 Desember (2026: 15 Desember; tanggal 2027 menunggu pengumuman MSDM).</dd></div>
       <div><dt>Bagaimana cara klaim kacamata atau alat bantu dengar?</dt><dd>Buka kartu “Alur dan Ketentuan Reimbursement Kacamata &amp; Alat Bantu Dengar” di Pusat Informasi. Klaim diberikan maksimal sekali dalam satu tahun dan hanya untuk pegawai tetap (PT) dan tidak tetap (PTT), bukan keluarga (PKB Pasal 29, SK 136/2026). <b>Kuitansi hanya berlaku 2–3 bulan</b> sejak tanggalnya, jadi kirim berkas sebelum bulan kedua. Batas akhir ditetapkan tiap tahun lewat surat MSDM, biasanya awal Desember; berkas fisik ke SDMU GLN sekitar 1 minggu sebelumnya. Tahun 2026: 4 Desember (berkas ke SDMU 27 November). Pengajuan yang terlambat diproses tahun berikutnya dan memakai jatah tahun itu.</dd></div>
       <div><dt>Bagaimana mempertanggungjawabkan biaya taksi online atau moda lainnya?</dt><dd>Cek dulu buktinya, lalu isi <button type="button" class="lnk" data-panel="taksicek" data-title="Cek dulu sebelum isi PTJ Taksi Online">PTJ Taksi Online &amp; Moda Lainnya</button>.</dd></div>
