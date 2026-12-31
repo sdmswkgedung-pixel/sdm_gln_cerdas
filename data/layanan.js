@@ -49,7 +49,10 @@ var STAGES = [
   { id:"berkembang", n:"03", title:"Berkembang", desc:"Kenali gaya kerja Anda dan tingkatkan kompetensi.",
     note:"<strong>Tentang tes gaya kerja.</strong> Hasil tes hanya diketahui Anda dan tim SDM. Tes ini dipakai untuk saling memahami cara kerja dalam tim, bukan dasar penempatan atau promosi.",
     items:[
-      { name:"WeLearn GLN Cerdas", text:"Panduan, login, dan kendala WeLearn, reset password email, aplikasi WEST, template & virtual background.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/sdm.gedung" },
+      { name:"WeLearn GLN Cerdas", text:"Panduan, login, dan kendala WeLearn, reset password email, aplikasi WEST, template & virtual background.", who:"Seluruh pegawai", status:"ok", links:[
+          { label:"Login WeLearn", url:"https://welearn.waskita.co.id/" },
+          { label:"Kendala WeLearn", url:"https://bit.ly/KendalaLMSWeLearn" },
+          { label:"Materi lainnya", url:"https://linktr.ee/sdm.gedung" } ] },
       { name:"Gaya Kerja & Kolaborasi Tim", text:"Tes khusus gaya kerja dan kolaborasi tim untuk pegawai kantor divisi. Pegawai mengisi 1 kali, masa 6 bulan.", who:"Kantor divisi", status:"ok", links:[ { label:"Isi Tes", url:"https://tinyurl.com/gakerkotimglnc" }, { label:"Lihat Hasil Divisi & Departemen", url:OD.gayaHasil, lock:true } ] },
       { name:"Tes MBTI", text:"Tes pilihan ganda dua opsi. Hasil dikirim otomatis ke email Anda. Hanya bisa diisi satu kali. Ada undangan di email @waskita.co.id.", who:"Jabatan proyek", status:"ok", url:"https://tinyurl.com/mbtiglncerdas" },
       { name:"Kesiapan Pegawai dalam Menjabat", text:"Pengisian bagi pegawai yang akan diusulkan menjabat, beserta rekap jumlah yang sudah mengisi, lulus, dan belum lulus. Ada email ke alamat email pegawai @waskita.co.id.", who:"Pegawai yang akan diusulkan menjabat", status:"draft", url:"" }
@@ -59,15 +62,22 @@ var STAGES = [
       { name:"Tanya SDM", text:"Pertanyaan yang sering muncul dan tempat menemukan jawabannya: PKB, AKHLAK, klaim, password SAP dan email, WeLearn, WEST.", who:"Seluruh pegawai", status:"ok", url:"panel:tanya" },
       { name:"Kalender SDM", text:"Tenggat yang perlu diingat: klaim kacamata & alat bantu dengar awal Desember dan Penilaian AKHLAK sekitar 15 Desember, tiap tahun (tanggal pasti lewat surat MSDM).", who:"Seluruh pegawai", status:"ok", url:"panel:kalender" },
       { name:"Regulasi SDM", kata:"tugas dan tanggung jawab tupoksi jobdesk uraian jabatan prosedur waskita pw sdm pw hcm pw msdm pw ppp pedoman organisasi aturan", text:"PW-MSDM, Pedoman Tugas & Tanggung Jawab, dan PW-PPP edisi yang berlaku, beserta riwayat edisinya.", who:"Seluruh pegawai", status:"ok", url:"panel:regulasi" },
-      { name:"Kebijakan & Pedoman GLN Cerdas", text:"PKB 2025–2027, Kebijakan Waskita, dan panduan AKHLAK & KPI. PW bidang SDM dan Pedoman Tugas & Tanggung Jawab ada di menu Regulasi SDM.", who:"Seluruh pegawai", status:"ok", url:"https://linktr.ee/hcm.buildingdiv" },
+      { name:"Kebijakan & Pedoman GLN Cerdas", text:"PKB 2025–2027, Kebijakan Waskita, dan panduan AKHLAK & KPI. PW bidang SDM dan Pedoman Tugas & Tanggung Jawab ada di menu Regulasi SDM.", who:"Seluruh pegawai", status:"ok", links:[
+          { label:"PKB 2025-2027", url:"https://weshare.waskita.co.id/file-reader/VURMOFFnPT0" },
+          { label:"Materi lainnya", url:"https://linktr.ee/hcm.buildingdiv" } ] },
       { name:"AKHLAK & KPI Individu", text:"Panduan pengisian Self Report AKHLAK dan KPI Individu & PKP, serta penjelasan manfaat penilaian AKHLAK bagi pegawai.", who:"Seluruh pegawai", status:"ok", links:[
           { label:"Panduan AKHLAK & KPI", url:"https://linktr.ee/hcm.buildingdiv" },
           { label:"Apa Manfaatnya buat SAYA", url:OD.akhlak, lock:true } ] },
-      { name:"SAP GLN Cerdas", text:"Materi modul, ketentuan, EUT, instalasi, dan reset password SAP.", who:"Pengguna SAP", status:"ok", url:"https://linktr.ee/gedungcerdas" },
+      { name:"SAP GLN Cerdas", text:"Materi modul, ketentuan, EUT, instalasi, dan reset password SAP.", who:"Pengguna SAP", status:"ok", links:[
+          { label:"Usulan Peserta EUT SAP", url:"https://forms.office.com/r/HHKZ4VDWKd" },
+          { label:"Reset Password SAP", url:"https://bit.ly/reset_sap" },
+          { label:"Materi lainnya", url:"https://linktr.ee/gedungcerdas" } ] },
       { name:"Lapangan GLN Cerdas", text:"PW, Pedoman Tugas & Tanggung Jawab, dan materi untuk personil lapangan.", who:"Personil proyek", status:"ok", url:"https://linktr.ee/sdmdgcerdas" },
       { name:"Legal GLN Cerdas", text:"PW Kontrak & Klaim, regulasi jasa konstruksi, materi kontrak dan klaim.", who:"Personil proyek & kantor divisi", status:"ok", url:"https://linktr.ee/glncerdas" },
       { name:"Alur dan Ketentuan Reimbursement Kacamata & Alat Bantu Dengar", kata:"reimbursment reimburse rembes klaim kacamata", text:"Langkah pengajuan, berkas wajib menurut SE 67/2025, plafon per Plan jabatan (SK 136/2026), dan batas waktu. Kuitansi hanya berlaku 2–3 bulan sejak tanggalnya, jadi kirim berkas sebelum bulan kedua. 4 halaman, diperbarui Desember 2026.", who:"Pegawai tetap (PT) dan tidak tetap (PTT)", status:"ok", lock:true, url:OD.kacamata },
       { name:"Peta Pegawai Proyek GLN", text:"Peta sebaran pegawai proyek GLN per provinsi, jumlah pegawai Kantor Divisi, dan daftar nama proyek. Tanpa nama pegawai. Peta terbuka di tab baru; tutup tab tersebut untuk kembali ke halaman ini.", who:"Seluruh pegawai", status:"ok", links:[
-          { label:"Peta & Daftar Proyek per Provinsi", url:OD.petaProvinsi, lock:true } ] }
+          { label:"Peta & Daftar Proyek per Provinsi", url:OD.petaProvinsi, lock:true } ] },
+      { name:"Template & Media GLN", kata:"youtube video kanal channel", text:"Kanal YouTube @glnfc_maincerdas.", who:"Seluruh pegawai", status:"ok", links:[
+          { label:"YouTube @glnfc_maincerdas", url:"https://www.youtube.com/@glnfc_maincerdas" } ] }
     ]}
 ];
